@@ -1,0 +1,8 @@
+   ---
+   title: "前往新天地"
+   date: "26/9/22"
+   artist: "我"
+   artistUrl: "https://x.com/April_kokoro"   # 沒有連結可不填
+   tags: ["二創", "插畫", "冒險旅途"]
+   ---
+   冒險者嚮往新天地是本性！

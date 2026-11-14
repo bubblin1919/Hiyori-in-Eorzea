@@ -1,0 +1,1107 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiyori in Eorzea | 個人遊戲日誌</title>
+
+  <!-- 防 AI 訓練與爬蟲宣告 (Anti-AI Training & Scraping) -->
+  <meta name="robots" content="noai, noimageai">
+  <meta name="tdm-reservation" content="1">
+  <meta name="description" content="Hiyori 的個人遊戲冒險手帳、截圖展廊與二創作品集。">
+
+  <!-- 視覺主題變數 -->
+  <link rel="stylesheet" href="./src/styles/theme.css">
+
+  <style>
+    /* 全站基礎與重置 */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 全域防複製：禁止選取文字 */
+    html, body {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      background-color: var(--bg-parchment);
+      color: var(--text-ink);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* 背景羊皮紙紋理與裝飾邊界 */
+    body {
+      background-image: 
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.4) 0%, rgba(220, 205, 180, 0.25) 100%),
+        repeating-linear-gradient(45deg, rgba(92, 64, 51, 0.02) 0px, rgba(92, 64, 51, 0.02) 2px, transparent 2px, transparent 8px);
+      background-attachment: fixed;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 容器版面 */
+    .site-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    /* 頂部羊皮紙古典標題橫幅 */
+    .header-banner {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+      padding-bottom: 1.5rem;
+    }
+
+    .header-banner::after {
+      content: "✦ ❖ ✦";
+      display: block;
+      margin-top: 0.8rem;
+      color: var(--accent-gold);
+      font-size: 0.9rem;
+      letter-spacing: 0.5rem;
+    }
+
+    .site-title {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--text-ink);
+      text-shadow: 1px 1px 2px rgba(92, 64, 51, 0.15);
+    }
+
+    .site-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      font-style: italic;
+    }
+
+    /* ========================================================
+       作者個人檔案卡片 (Author Profile Card)
+       ======================================================== */
+    .profile-card {
+      background: var(--bg-parchment-card);
+      border: 1px solid var(--border-leather);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      padding: 1.8rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    /* 古典皮革飾角 */
+    .profile-card::before, .profile-card::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--accent-gold);
+      pointer-events: none;
+    }
+    .profile-card::before { top: 6px; left: 6px; border-right: none; border-bottom: none; }
+    .profile-card::after { bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+    /* 立繪與透明防盜層 */
+    .avatar-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid var(--accent-gold);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* 萬用透明圖片保護遮罩層 */
+    .img-shield {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      z-index: 10;
+      cursor: pointer;
+      -webkit-touch-callout: none;
+    }
+
+    .profile-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-name {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .profile-badge {
+      display: inline-block;
+      padding: 0.15rem 0.6rem;
+      background: var(--bg-parchment-dark);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--border-leather);
+      font-weight: 600;
+    }
+
+    .profile-title {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    .profile-bio {
+      color: var(--text-ink);
+      font-size: 0.95rem;
+      white-space: pre-line;
+      line-height: 1.6;
+      margin-top: 0.3rem;
+    }
+
+    .profile-sns-list {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .sns-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border: 1px solid var(--accent-gold);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      color: var(--text-ink);
+      background: rgba(179, 131, 45, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .sns-pill:hover {
+      background: var(--accent-gold);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* ========================================================
+       控制台：分類頁籤與搜尋過濾 (Tabs & Search)
+       ======================================================== */
+    .controls-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0.4rem 1rem;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-ink);
+      background: rgba(92, 64, 51, 0.06);
+    }
+
+    .tab-btn.active {
+      color: var(--text-ink);
+      background: var(--bg-parchment-card);
+      border-color: var(--accent-gold);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 260px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.45rem 1rem 0.45rem 2.2rem;
+      background: var(--bg-parchment-card);
+      border: 1px solid var(--border-leather);
+      border-radius: 20px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text-ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 2px rgba(179, 131, 45, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.8rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.85rem;
+    }
+
+    /* ========================================================
+       瀑布流畫廊 (Masonry Gallery - 原圖比例)
+       ======================================================== */
+    .masonry-gallery {
+      column-count: 3;
+      column-gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (max-width: 900px) {
+      .masonry-gallery { column-count: 2; }
+      .profile-card { grid-template-columns: 1fr; text-align: center; }
+      .profile-name-row { justify-content: center; }
+      .profile-sns-list { justify-content: center; }
+      .avatar-wrapper { max-width: 200px; margin: 0 auto; }
+    }
+
+    @media (max-width: 560px) {
+      .masonry-gallery { column-count: 1; }
+      .controls-panel { flex-direction: column; align-items: stretch; }
+      .search-box { width: 100%; }
+    }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.5rem;
+      background: var(--bg-parchment-card);
+      border: 1px solid var(--border-leather);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--accent-gold);
+    }
+
+    .gallery-img-container {
+      position: relative;
+      width: 100%;
+      background: #e8ded0;
+    }
+
+    /* 原圖自然長寬比渲染，嚴禁強制裁切 */
+    .gallery-img-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+
+    .gallery-caption {
+      padding: 1rem;
+    }
+
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      margin-bottom: 0.3rem;
+    }
+
+    .gallery-title {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      line-height: 1.35;
+      margin-bottom: 0.4rem;
+    }
+
+    /* 二創作者標記 (Artist Badge) */
+    .artist-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.5rem;
+      background: rgba(179, 131, 45, 0.12);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      margin-top: 0.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .artist-badge a {
+      text-decoration: underline;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag-chip {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg-parchment-dark);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .tag-chip:hover {
+      color: var(--text-ink);
+      background: #dfcbaf;
+    }
+
+    /* ========================================================
+       貼文標題方塊網格 (Post Tile Grid)
+       ======================================================== */
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border-light);
+    }
+
+    .post-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .post-card {
+      background: var(--bg-parchment-card);
+      border: 1px solid var(--border-leather);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .post-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--accent-gold);
+    }
+
+    .post-date {
+      font-size: 0.8rem;
+      color: var(--text-subtle);
+      font-family: var(--font-serif);
+      margin-bottom: 0.4rem;
+    }
+
+    .post-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-ink);
+      margin-bottom: 0.6rem;
+      line-height: 1.4;
+    }
+
+    .post-summary {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .post-read-more {
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: auto;
+    }
+
+    /* ========================================================
+       燈箱與貼文全文彈窗 (Lightbox & Post Modal)
+       ======================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 10, 0.85);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: var(--bg-parchment-card);
+      border: 2px solid var(--accent-gold);
+      border-radius: var(--radius-lg);
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: var(--shadow-modal);
+      padding: 2rem;
+      animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: transparent;
+      border: none;
+      font-size: 1.8rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.2rem 0.5rem;
+    }
+
+    .modal-close-btn:hover {
+      color: var(--accent-gold);
+    }
+
+    /* 燈箱原圖大圖與防盜層 */
+    .lightbox-image-box {
+      position: relative;
+      margin: 0 auto 1.5rem;
+      display: flex;
+      justify-content: center;
+      background: #110d0a;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .lightbox-image-box img {
+      max-width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* 底部版權宣告 */
+    .site-footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-light);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .site-footer p {
+      margin-bottom: 0.4rem;
+    }
+
+    /* 無搜尋結果提示 */
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-muted);
+      font-style: italic;
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="site-container">
+    
+    <!-- 頂部古典羊皮紙橫幅 -->
+    <header class="header-banner">
+      <h1 class="site-title">HIYORI IN EORZEA</h1>
+      <p class="site-subtitle">自由冒險者的新大陸遊記・截圖與創作手札</p>
+    </header>
+
+    <!-- 作者個人檔案卡片 (Author Profile) -->
+    <section class="profile-card" id="authorProfile">
+      <div class="avatar-wrapper">
+        <img id="authorAvatar" src="./src/content/author/hiyori-avatar.png" alt="Hiyori Avatar">
+        <!-- 透明圖片防盜遮罩 -->
+        <div class="img-shield" title="保護中圖片"></div>
+      </div>
+      <div class="profile-details">
+        <div class="profile-name-row">
+          <h2 class="profile-name" id="authorName">Hiyori</h2>
+          <span class="profile-badge" id="authorServer">Bahamut [Gaia]</span>
+        </div>
+        <p class="profile-title" id="authorTitle">自由冒險者 / 艾歐澤亞的旅人</p>
+        <p class="profile-bio" id="authorBio">載入中...</p>
+        <div class="profile-sns-list" id="authorSns"></div>
+      </div>
+    </section>
+
+    <!-- 分類切換與搜尋列 (Controls Panel) -->
+    <div class="controls-panel">
+      <nav class="category-tabs" id="categoryTabs">
+        <button class="tab-btn active" data-category="all">全部展示 (All)</button>
+        <button class="tab-btn" data-category="screenshot">遊戲截圖 (Screenshots)</button>
+        <button class="tab-btn" data-category="fanart">二創作品 (Fanarts)</button>
+        <button class="tab-btn" data-category="post">日誌貼文 (Journals)</button>
+      </nav>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="搜尋標題、標籤或關鍵字...">
+      </div>
+    </div>
+
+    <!-- 瀑布流畫廊區塊 (Masonry Gallery) -->
+    <div id="gallerySection">
+      <h3 class="section-title" id="gallerySectionTitle">冒險回憶畫廊</h3>
+      <div class="masonry-gallery" id="galleryGrid">
+        <!-- 畫廊卡片動態注入 -->
+      </div>
+    </div>
+
+    <!-- 日誌貼文方塊網格區塊 (Post Tile Grid) -->
+    <div id="postsSection">
+      <h3 class="section-title">日誌貼文</h3>
+      <div class="post-grid" id="postsGrid">
+        <!-- 貼文方塊動態注入 -->
+      </div>
+    </div>
+
+    <!-- 頁尾宣告與防 AI 標記 -->
+    <footer class="site-footer">
+      <p>© 2026 Hiyori in Eorzea. All rights reserved.</p>
+      <p style="font-size: 0.75rem; opacity: 0.75;">本站所有圖片、文章與創作皆受保護，嚴禁未經授權之 AI 爬蟲訓練、盜圖與全文抄襲。</p>
+    </footer>
+
+  </div>
+
+  <!-- 燈箱放大檢視彈窗 (Lightbox Modal) -->
+  <div class="modal-overlay" id="lightboxModal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="lightboxClose" aria-label="關閉">&times;</button>
+      <div class="lightbox-image-box">
+        <img id="lightboxImg" src="" alt="放大圖片">
+        <!-- 大圖透明防盜遮罩 -->
+        <div class="img-shield" id="lightboxShield"></div>
+      </div>
+      <div id="lightboxDetails">
+        <div class="gallery-meta">
+          <span id="lightboxCategory" class="profile-badge"></span>
+          <span id="lightboxDate"></span>
+        </div>
+        <h2 id="lightboxTitle" class="gallery-title" style="font-size: 1.5rem; margin-top: 0.4rem;"></h2>
+        <div id="lightboxArtistContainer"></div>
+        <p id="lightboxDescription" style="margin-top: 0.8rem; line-height: 1.7;"></p>
+        <div class="tag-list" id="lightboxTags" style="margin-top: 1rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 貼文全文閱讀彈窗 (Post Fulltext Modal) -->
+  <div class="modal-overlay" id="postModal">
+    <div class="modal-content" style="max-width: 760px;">
+      <button class="modal-close-btn" id="postModalClose" aria-label="關閉">&times;</button>
+      <div class="gallery-meta">
+        <span class="profile-badge">日誌心得</span>
+        <span id="postModalDate"></span>
+      </div>
+      <h2 id="postModalTitle" style="font-family: var(--font-serif); font-size: 1.8rem; margin: 0.5rem 0 1rem; color: var(--text-ink);"></h2>
+      <div class="tag-list" id="postModalTags" style="margin-bottom: 1.5rem;"></div>
+      <div id="postModalBody" style="font-size: 1rem; line-height: 1.8; white-space: pre-line; color: var(--text-ink); border-top: 1px solid var(--border-light); padding-top: 1.2rem;"></div>
+    </div>
+  </div>
+
+  <!-- SITE_DATA_START -->
+  <script>
+    window.HIYORI_CONTENT = {
+    "screenshots":  [
+                        {
+                            "id":  "26-11-13-new-clothes",
+                            "tags":  [
+                                         "FFXIV",
+                                         "薩雷安",
+                                         "賢者",
+                                         "幻化",
+                                         "黃昏"
+                                     ],
+                            "content":  "這張拍起來莫名的帥氣。\r\n   很高興有拿到這件瘟疫醫生長衣！不用特別染色就有我喜歡的紫色，我的天選衣服！",
+                            "date":  "26/11/13",
+                            "image":  "./src/content/screenshots/26-11-13-new-clothes.png",
+                            "title":  "賢者新幻化"
+                        },
+                        {
+                            "id":  "26-10-16-flower-in-joy",
+                            "tags":  [
+
+                                     ],
+                            "content":  "",
+                            "date":  "26/10/16",
+                            "image":  "./src/content/screenshots/26-10-16-flower-in-joy.png",
+                            "title":  "flower in joy"
+                        }
+                    ],
+    "fanarts":  [
+                    {
+                        "id":  "26-09-22-new-world",
+                        "title":  "前往新天地",
+                        "tags":  [
+                                     "二創",
+                                     "插畫",
+                                     "冒險旅途"
+                                 ],
+                        "content":  "冒險者嚮往新天地是本性！",
+                        "date":  "26/9/22",
+                        "artistUrl":  "https://x.com/April_kokoro",
+                        "image":  "./src/content/fanarts/26-09-22-new-world.PNG",
+                        "artist":  "我"
+                    }
+                ],
+    "author":  {
+                   "sns":  [
+                               {
+                                   "url":  "https://www.threads.com/@_april.kokoro_?xmt=AQG0Wqu0T8PMj22ZVB2Ofn5i5slSXHmXIrMuP_EUpwyIOuY",
+                                   "platform":  "Threads"
+                               },
+                               {
+                                   "url":  "https://www.instagram.com/_april.kokoro_/",
+                                   "platform":  "Instagram"
+                               }
+                           ],
+                   "server":  "巴哈姆特",
+                   "characterName":  "日日春",
+                   "bio":  "這裡是日日春的個人冒險筆記本。\n主要穿梭在艾歐澤亞的各大城邦與原野間，熱愛捕捉拂曉與黃昏的天空光影，記錄與隊友們開荒高難度副本的點點滴滴，並在此珍藏委託畫師們繪製的二創畫作。\n\n歡迎來到我的冒險日誌，願水晶的光芒與你常在！",
+                   "titleDescription":  "咕波！咕波咕波咕波！",
+                   "avatar":  "./src/content/author/hiyori-avatar.png"
+               },
+    "posts":  [
+                  {
+                      "id":  "26-09-07-shadowbringers",
+                      "tags":  [
+                                   "心得",
+                                   "5.0",
+                                   "漆黑反叛者",
+                                   "第一世界",
+                                   "冒險回憶"
+                               ],
+                      "content":  "該怎麼形容5.0的冒險才好呢，有種沉重的跨越時空的宿命感，這次的旅途不僅事關第一世界，和原初世界也有關聯，把光戰召喚來第一世界的水晶公也不只是為了第一世界的存亡，更多的似乎是有關他所憧憬的英雄是否還有未來。\r\n不知道把5.0 pv 看了幾次，bgm也反覆地聽，除了喜歡人聲吟唱之後馬上接著的低音吉他，也喜歡水晶都出場的提琴獨奏。另外也喜歡彈幕裡說「小貓大保底終於抽出SSR光戰」，還有標題畫面的吟唱原來是riding home，雖然彈幕在唱「吼～啦哩吼～」，可是這就是古代人心心念念的一句話吧。\r\n以及，這次劇情過場動畫多了很多華麗的演出，個人真的很喜歡打愛梅還有光戰殲滅戰時的那個召喚陣，好帥喔……尤其一進副本還可以看到七個隊友從光裡走出來，好熱血喔救命，大晚上的我心跳超級快（也可能是緊張了）\r\n之前接了一個ff14插圖委託，委託人和朋友一樣很喜歡水晶都，我真的很能理解。第一世界有這麼多美麗的地方，怎麼可以被毀滅掉呢。",
+                      "date":  "26/09/07",
+                      "summary":  "記錄作為暗之戰士的冒險旅程。",
+                      "title":  "5.0版本結束紀念"
+                  }
+              ]
+};
+  </script>
+  <!-- SITE_DATA_END -->
+
+  <script>
+    /* ========================================================
+       全域安全防護機制 (Security Guard)
+       嚴格落實防右鍵、防拖曳、防文字複製
+       ======================================================== */
+    (function initSecurityGuard() {
+      // 1. 禁用右鍵選單
+      document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        return false;
+      }, false);
+
+      // 2. 禁用滑鼠拖曳（防止直接拖拉圖片至桌面儲存）
+      document.addEventListener('dragstart', function(e) {
+        e.preventDefault();
+        return false;
+      }, false);
+
+      // 3. 攔截常規下載與複製鍵盤快捷鍵
+      document.addEventListener('keydown', function(e) {
+        // Ctrl+C / Cmd+C / Ctrl+S / Ctrl+U
+        if ((e.ctrlKey || e.metaKey) && ['c', 's', 'u', 'p', 'a'].includes(e.key.toLowerCase())) {
+          e.preventDefault();
+          return false;
+        }
+      }, false);
+    })();
+
+    /* ========================================================
+       應用程式核心邏輯 (App Logic)
+       ======================================================== */
+    const content = window.HIYORI_CONTENT || { author: {}, screenshots: [], fanarts: [], posts: [] };
+
+    // 安全陣列轉換輔助函式 (確保任何情況下都不會因非陣列而報錯)
+    function ensureArray(val) {
+      if (!val) return [];
+      if (Array.isArray(val)) return val;
+      return [val];
+    }
+
+    let currentCategory = 'all';
+    let searchQuery = '';
+
+    // 初始化渲染
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderAuthorProfile();
+        renderContent();
+        setupEvents();
+      } catch (err) {
+        console.error("載入內容時發生錯誤:", err);
+      }
+    });
+
+    // 1. 渲染作者個人檔案
+    function renderAuthorProfile() {
+      const author = content.author;
+      if (!author) return;
+
+      document.getElementById('authorName').textContent = author.characterName || 'Hiyori';
+      document.getElementById('authorTitle').textContent = author.titleDescription || '';
+      document.getElementById('authorServer').textContent = author.server || '';
+      document.getElementById('authorBio').textContent = author.bio || '';
+      if (author.avatar) {
+        document.getElementById('authorAvatar').src = author.avatar;
+      }
+
+      const snsContainer = document.getElementById('authorSns');
+      snsContainer.innerHTML = '';
+      const snsList = ensureArray(author.sns);
+      snsList.forEach(item => {
+        if (!item || !item.url) return;
+        const a = document.createElement('a');
+        a.href = item.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = 'sns-pill';
+        a.textContent = `✦ ${item.platform || '連結'}`;
+        snsContainer.appendChild(a);
+      });
+    }
+
+    // 2. 渲染畫廊與貼文
+    function renderContent() {
+      const galleryGrid = document.getElementById('galleryGrid');
+      const postsGrid = document.getElementById('postsGrid');
+      const gallerySection = document.getElementById('gallerySection');
+      const postsSection = document.getElementById('postsSection');
+
+      // 合併所有圖片項目 (使用 ensureArray 確保萬無一失)
+      const allScreenshots = ensureArray(content.screenshots).map(item => ({ ...item, type: 'screenshot', typeLabel: '遊戲截圖' }));
+      const allFanarts = ensureArray(content.fanarts).map(item => ({ ...item, type: 'fanart', typeLabel: '二創作品' }));
+      const allGalleryItems = [...allScreenshots, ...allFanarts];
+      const allPosts = ensureArray(content.posts).map(item => ({ ...item, type: 'post' }));
+
+      // 日期權重計算函式 (支援 26/11/13, 26/9/22, 26-11-13 等各式格式)
+      function getDateScore(dateStr) {
+        if (!dateStr) return 0;
+        const parts = String(dateStr).replace(/-/g, '/').split('/').map(p => parseInt(p.trim(), 10));
+        if (parts.length >= 3 && !isNaN(parts[0]) && !isNaN(parts[1]) && !isNaN(parts[2])) {
+          let y = parts[0];
+          let m = parts[1];
+          let d = parts[2];
+          if (y < 100) y += 2000;
+          return y * 10000 + m * 100 + d;
+        }
+        return 0;
+      }
+
+      // 按照日期排序：日期越晚 (越新) 就越靠前展示
+      allGalleryItems.sort((a, b) => getDateScore(b.date) - getDateScore(a.date));
+      allPosts.sort((a, b) => getDateScore(b.date) - getDateScore(a.date));
+
+      // 搜尋與分類過濾
+      const q = searchQuery.toLowerCase().trim();
+
+      const filteredGallery = allGalleryItems.filter(item => {
+        const matchCategory = (currentCategory === 'all' || currentCategory === item.type);
+        const matchQuery = !q || 
+          item.title.toLowerCase().includes(q) || 
+          (item.tags && item.tags.some(t => t.toLowerCase().includes(q))) ||
+          (item.artist && item.artist.toLowerCase().includes(q));
+        return matchCategory && matchQuery;
+      });
+
+      const filteredPosts = allPosts.filter(item => {
+        const matchCategory = (currentCategory === 'all' || currentCategory === 'post');
+        const matchQuery = !q || 
+          item.title.toLowerCase().includes(q) || 
+          (item.summary && item.summary.toLowerCase().includes(q)) ||
+          (item.tags && item.tags.some(t => t.toLowerCase().includes(q)));
+        return matchCategory && matchQuery;
+      });
+
+      // 畫廊區塊顯示與渲染
+      if (currentCategory === 'post') {
+        gallerySection.style.display = 'none';
+      } else {
+        gallerySection.style.display = 'block';
+        if (filteredGallery.length === 0) {
+          galleryGrid.innerHTML = `<div class="empty-state">尚無符合條件的冒險畫廊內容</div>`;
+        } else {
+          galleryGrid.innerHTML = filteredGallery.map(item => `
+            <div class="gallery-item" data-id="${item.id}" data-type="${item.type}">
+              <div class="gallery-img-container">
+                <img src="${item.image}" alt="${item.title}" loading="lazy">
+                <!-- 透明保護遮罩層 -->
+                <div class="img-shield"></div>
+              </div>
+              <div class="gallery-caption">
+                <div class="gallery-meta">
+                  <span class="profile-badge">${item.typeLabel}</span>
+                  <span>${item.date}</span>
+                </div>
+                <h4 class="gallery-title">${item.title}</h4>
+                ${item.artist ? `
+                  <div class="artist-badge">
+                    <span>畫師:</span>
+                    ${item.artistUrl ? `<a href="${item.artistUrl}" target="_blank" rel="noopener noreferrer">${item.artist}</a>` : `<span>${item.artist}</span>`}
+                  </div>
+                ` : ''}
+                <div class="tag-list">
+                  ${(item.tags || []).map(t => `<span class="tag-chip" data-tag="${t}">#${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      // 貼文區塊顯示與渲染
+      if (currentCategory === 'screenshot' || currentCategory === 'fanart') {
+        postsSection.style.display = 'none';
+      } else {
+        postsSection.style.display = 'block';
+        if (filteredPosts.length === 0) {
+          postsGrid.innerHTML = `<div class="empty-state">尚無符合條件的日誌貼文</div>`;
+        } else {
+          postsGrid.innerHTML = filteredPosts.map(post => `
+            <div class="post-card" data-id="${post.id}">
+              <div>
+                <div class="post-date">${post.date}</div>
+                <h4 class="post-card-title">${post.title}</h4>
+                <p class="post-summary">${post.summary || ''}</p>
+              </div>
+              <div>
+                <div class="tag-list" style="margin-bottom: 0.8rem;">
+                  ${(post.tags || []).map(t => `<span class="tag-chip" data-tag="${t}">#${t}</span>`).join('')}
+                </div>
+                <div class="post-read-more">點擊閱讀全文 →</div>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    // 3. 事件綁定
+    function setupEvents() {
+      // 頁籤切換
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentCategory = btn.dataset.category;
+          renderContent();
+        });
+      });
+
+      // 搜尋輸入
+      const searchInput = document.getElementById('searchInput');
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderContent();
+      });
+
+      // 點擊標籤快速搜尋過濾
+      document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('tag-chip')) {
+          const tag = e.target.dataset.tag;
+          if (tag) {
+            searchInput.value = tag;
+            searchQuery = tag;
+            renderContent();
+            window.scrollTo({ top: document.querySelector('.controls-panel').offsetTop - 20, behavior: 'smooth' });
+          }
+        }
+      });
+
+      // 點擊畫廊卡片開啟燈箱
+      document.getElementById('galleryGrid').addEventListener('click', (e) => {
+        const itemEl = e.target.closest('.gallery-item');
+        if (!itemEl) return;
+        const id = itemEl.dataset.id;
+        const type = itemEl.dataset.type;
+        openLightbox(id, type);
+      });
+
+      // 點擊貼文卡片開啟全文彈窗
+      document.getElementById('postsGrid').addEventListener('click', (e) => {
+        const cardEl = e.target.closest('.post-card');
+        if (!cardEl) return;
+        const id = cardEl.dataset.id;
+        openPostModal(id);
+      });
+
+      // 關閉燈箱與彈窗
+      document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxModal') closeLightbox();
+      });
+
+      document.getElementById('postModalClose').addEventListener('click', closePostModal);
+      document.getElementById('postModal').addEventListener('click', (e) => {
+        if (e.target.id === 'postModal') closePostModal();
+      });
+
+      // ESC 鍵關閉
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closePostModal();
+        }
+      });
+    }
+
+    // 開啟燈箱
+    function openLightbox(id, type) {
+      const list = type === 'screenshot' ? ensureArray(content.screenshots) : ensureArray(content.fanarts);
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      document.getElementById('lightboxImg').src = item.image;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxDate').textContent = item.date;
+      document.getElementById('lightboxCategory').textContent = type === 'screenshot' ? '遊戲截圖' : '二創作品';
+      document.getElementById('lightboxDescription').textContent = item.content || '';
+
+      const artistContainer = document.getElementById('lightboxArtistContainer');
+      if (item.artist) {
+        artistContainer.innerHTML = `
+          <div class="artist-badge" style="font-size: 0.9rem; margin-top: 0.5rem;">
+            <span>畫師:</span>
+            ${item.artistUrl ? `<a href="${item.artistUrl}" target="_blank" rel="noopener noreferrer">${item.artist}</a>` : `<span>${item.artist}</span>`}
+          </div>
+        `;
+      } else {
+        artistContainer.innerHTML = '';
+      }
+
+      const tagsContainer = document.getElementById('lightboxTags');
+      tagsContainer.innerHTML = (item.tags || []).map(t => `<span class="tag-chip" data-tag="${t}">#${t}</span>`).join('');
+
+      document.getElementById('lightboxModal').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.remove('active');
+    }
+
+    // 開啟日誌全文彈窗
+    function openPostModal(id) {
+      const post = ensureArray(content.posts).find(x => x.id === id);
+      if (!post) return;
+
+      document.getElementById('postModalDate').textContent = post.date;
+      document.getElementById('postModalTitle').textContent = post.title;
+      document.getElementById('postModalBody').textContent = post.content || '';
+      document.getElementById('postModalTags').innerHTML = (post.tags || []).map(t => `<span class="tag-chip" data-tag="${t}">#${t}</span>`).join('');
+
+      document.getElementById('postModal').classList.add('active');
+    }
+
+    function closePostModal() {
+      document.getElementById('postModal').classList.remove('active');
+    }
+  </script>
+</body>
+</html>

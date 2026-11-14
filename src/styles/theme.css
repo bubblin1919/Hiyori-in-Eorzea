@@ -1,0 +1,35 @@
+/* ========================================================
+   視覺主題變數定義檔 (Theme Design Tokens)
+   未來若需更換視覺風格，僅需修改此檔案內的變數數值即可！
+   ======================================================== */
+
+:root {
+  /* 核心色彩變數 */
+  --bg-parchment: #f6efe0;         /* 羊皮紙底色 */
+  --bg-parchment-card: #fbf7ee;    /* 卡片與區塊底色 */
+  --bg-parchment-dark: #ebdcc4;    /* 較深的羊皮紙色（用於強調與邊飾） */
+  
+  --text-ink: #2b2118;             /* 復古墨水主字色 */
+  --text-muted: #6e5d4f;           /* 溫潤次要字色 */
+  --text-subtle: #988474;          /* 弱化小字色（如日期） */
+  
+  --accent-gold: #b3832d;          /* 典雅燙金色 */
+  --accent-gold-light: #dfb25d;    /* 明亮金色（懸停光澤） */
+  --border-leather: #5c4033;       /* 皮革邊框色 */
+  --border-light: rgba(92, 64, 51, 0.2); /* 柔和內邊框 */
+  
+  /* 裝飾與陰影 */
+  --shadow-card: 0 4px 16px rgba(43, 33, 24, 0.08), 0 1px 3px rgba(43, 33, 24, 0.05);
+  --shadow-card-hover: 0 8px 24px rgba(43, 33, 24, 0.16), 0 2px 6px rgba(179, 131, 45, 0.2);
+  --shadow-modal: 0 12px 40px rgba(27, 20, 14, 0.35);
+  
+  /* 圓角與邊框線條 */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --border-frame: 1px solid var(--border-leather);
+
+  /* 字型設定 */
+  --font-serif: "Cinzel", "Noto Serif TC", "Songti TC", "Source Han Serif TC", "Georgia", serif;
+  --font-body: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", "Georgia", serif;
+}
