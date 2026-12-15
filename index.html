@@ -67,11 +67,216 @@
       padding: 1.5rem 1.5rem 5rem;
     }
 
-    /* 頂部右上角日／夜切換按鈕列 */
+    /* 頂部右上角工具列（背景音樂膠囊 + 日／夜切換按鈕） */
     .top-utility-bar {
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
       margin-bottom: 0.75rem;
+    }
+
+    .music-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.28rem 0.65rem 0.28rem 0.34rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--accent-gold);
+      background: var(--bg-parchment-card);
+      color: var(--text-ink);
+      box-shadow: var(--shadow-card);
+      max-width: 300px;
+      transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .music-pill.standby {
+      animation: musicStandbyGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes musicStandbyGlow {
+      0%, 100% { box-shadow: var(--shadow-card); }
+      50% { box-shadow: var(--music-standby-ring), var(--shadow-card); }
+    }
+
+    .music-play-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-gold);
+      color: var(--accent-gold-contrast);
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .music-play-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .music-track-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      background: transparent;
+      border: none;
+      color: var(--text-ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-width: 0;
+      padding: 0.1rem 0.15rem;
+    }
+
+    .music-title-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 180px;
+    }
+
+    .music-caret {
+      font-size: 0.7rem;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+    }
+
+    @keyframes notePulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    .music-note-playing {
+      display: inline-block;
+      color: var(--accent-gold);
+      animation: notePulse 1.2s ease-in-out infinite;
+    }
+
+    .playlist-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 290px;
+      background: var(--bg-parchment-card);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-popover);
+      padding: 0.75rem;
+      z-index: 900;
+      display: none;
+    }
+
+    .playlist-popover.open {
+      display: block;
+    }
+
+    .playlist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.5rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .playlist-header-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .playlist-nav-group {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .playlist-nav-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-ink);
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      padding: 0.12rem 0.42rem;
+      cursor: pointer;
+    }
+
+    .playlist-nav-btn:hover {
+      border-color: var(--accent-gold);
+      background: var(--bg-parchment-dark);
+    }
+
+    .playlist-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .playlist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      width: 100%;
+      text-align: left;
+      padding: 0.42rem 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .playlist-item:hover {
+      background: var(--bg-parchment-dark);
+    }
+
+    .playlist-item.active {
+      background: var(--bg-parchment-dark);
+      border-color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .playlist-item-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .playlist-item-badge {
+      font-size: 0.7rem;
+      color: var(--text-subtle);
+      flex-shrink: 0;
+    }
+
+    .playlist-footer {
+      margin-top: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .playlist-yt-link {
+      color: var(--accent-gold);
+      text-decoration: underline;
+      flex-shrink: 0;
     }
 
     .theme-toggle-btn {
@@ -909,12 +1114,41 @@
 
   <div class="site-container">
 
-    <!-- 頂部右上角日／夜護眼切換按鈕 -->
+    <!-- 頂部右上角工具列：背景音樂播放膠囊 ＋ 日／夜護眼切換按鈕 -->
     <div class="top-utility-bar">
+      <div class="music-pill standby" id="musicPill" style="display: none;">
+        <button type="button" class="music-play-btn" id="musicPlayBtn" aria-label="播放或暫停背景音樂" title="播放 / 暫停背景音樂">▶</button>
+        <button type="button" class="music-track-trigger" id="musicTrackBtn" title="點擊展開播放清單">
+          <span id="musicNoteIcon">♪</span>
+          <span class="music-title-text" id="musicTitleText">點擊頁面開啟配樂</span>
+          <span class="music-caret">▾</span>
+        </button>
+
+        <div class="playlist-popover" id="playlistPopover">
+          <div class="playlist-header">
+            <span class="playlist-header-title">✦ 冒險手帳播放清單</span>
+            <div class="playlist-nav-group">
+              <button type="button" class="playlist-nav-btn" id="musicPrevBtn" title="上一首">⏮</button>
+              <button type="button" class="playlist-nav-btn" id="musicNextBtn" title="下一首">⏭</button>
+            </div>
+          </div>
+          <div class="playlist-items" id="playlistItems"></div>
+          <div class="playlist-footer">
+            <span id="musicStatusText">待機中</span>
+            <a id="musicExternalLink" class="playlist-yt-link" href="#" target="_blank" rel="noopener noreferrer">在 YouTube 開啟 ↗</a>
+          </div>
+        </div>
+      </div>
+
       <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="切換日間或深夜護眼模式">
         <span id="themeToggleIcon">🌙</span>
         <span id="themeToggleLabel">深夜模式</span>
       </button>
+    </div>
+
+    <!-- YouTube API 規定之 200x200 隱藏音訊容器 -->
+    <div style="position: fixed; left: -9999px; top: -9999px; width: 200px; height: 200px; overflow: hidden; pointer-events: none;" aria-hidden="true">
+      <div id="ytPlayerMount"></div>
     </div>
     
     <!-- 頂部古典羊皮紙橫幅 -->
@@ -1035,6 +1269,114 @@
   <!-- SITE_DATA_START -->
   <script>
     window.HIYORI_CONTENT = {
+    "author":  {
+                   "sns":  [
+                               {
+                                   "url":  "https://www.threads.com/@_april.kokoro_?xmt=AQG0Wqu0T8PMj22ZVB2Ofn5i5slSXHmXIrMuP_EUpwyIOuY",
+                                   "platform":  "Threads"
+                               },
+                               {
+                                   "url":  "https://www.instagram.com/_april.kokoro_/",
+                                   "platform":  "Instagram"
+                               }
+                           ],
+                   "server":  "巴哈姆特",
+                   "characterName":  "日日春",
+                   "bio":  "這裡是日日春的個人冒險筆記本。\n主要記錄冒險旅途中的瑣碎小事，不管是印象深刻的景色、所愛的人們，還是隨著旅途積累起來的成長點滴。\n\n歡迎來到我的冒險日誌，願水晶的光芒與你常在！",
+                   "titleDescription":  "咕波！咕波咕波咕波！",
+                   "avatar":  "./src/content/author/hiyori-avatar.png"
+               },
+    "fanarts":  [
+                    {
+                        "id":  "26-09-22-new-world",
+                        "title":  "前往新天地",
+                        "tags":  [
+                                     "二創",
+                                     "插畫",
+                                     "冒險旅途"
+                                 ],
+                        "content":  "冒險者嚮往新天地是本性！",
+                        "date":  "26/9/22",
+                        "artistUrl":  "https://x.com/April_kokoro",
+                        "image":  "./src/content/fanarts/26-09-22-new-world.PNG",
+                        "artist":  "我"
+                    }
+                ],
+    "posts":  [
+                  {
+                      "id":  "26-09-07-shadowbringers",
+                      "tags":  [
+                                   "心得",
+                                   "5.0",
+                                   "漆黑反叛者",
+                                   "第一世界",
+                                   "冒險回憶"
+                               ],
+                      "content":  "該怎麼形容5.0的冒險才好呢，有種沉重的跨越時空的宿命感，這次的旅途不僅事關第一世界，和原初世界也有關聯，把光戰召喚來第一世界的水晶公也不只是為了第一世界的存亡，更多的似乎是有關他所憧憬的英雄是否還有未來。\r\n不知道把5.0 pv 看了幾次，bgm也反覆地聽，除了喜歡人聲吟唱之後馬上接著的低音吉他，也喜歡水晶都出場的提琴獨奏。另外也喜歡彈幕裡說「小貓大保底終於抽出SSR光戰」，還有標題畫面的吟唱原來是riding home，雖然彈幕在唱「吼～啦哩吼～」，可是這就是古代人心心念念的一句話吧。\r\n以及，這次劇情過場動畫多了很多華麗的演出，個人真的很喜歡打愛梅還有光戰殲滅戰時的那個召喚陣，好帥喔……尤其一進副本還可以看到七個隊友從光裡走出來，好熱血喔救命，大晚上的我心跳超級快（也可能是緊張了）\r\n之前接了一個ff14插圖委託，委託人和朋友一樣很喜歡水晶都，我真的很能理解。第一世界有這麼多美麗的地方，怎麼可以被毀滅掉呢。",
+                      "date":  "26/09/07",
+                      "summary":  "記錄作為暗之戰士的冒險旅程。",
+                      "title":  "5.0版本結束紀念"
+                  }
+              ],
+    "music":  [
+                  {
+                      "title":  "Sky Unsundered (Elpis)",
+                      "videoId":  "aL1WGXQduho",
+                      "id":  "01-sky-unsundered",
+                      "order":  1,
+                      "youtubeUrl":  "https://www.youtube.com/watch?v=aL1WGXQduho"
+                  },
+                  {
+                      "title":  "Moogle Theme (Mogmender)",
+                      "videoId":  "mcsUpgCqqBg",
+                      "id":  "02-moogle-theme",
+                      "order":  2,
+                      "youtubeUrl":  "https://www.youtube.com/watch?v=mcsUpgCqqBg"
+                  },
+                  {
+                      "title":  "Endwalker – Footfalls",
+                      "videoId":  "pmP-1zELQZg",
+                      "id":  "03-footfalls",
+                      "order":  3,
+                      "youtubeUrl":  "https://www.youtube.com/watch?v=pmP-1zELQZg"
+                  },
+                  {
+                      "title":  "Shadowbringers",
+                      "videoId":  "6ugtWT_iNqw",
+                      "id":  "04-shadowbringers",
+                      "order":  4,
+                      "youtubeUrl":  "https://www.youtube.com/watch?v=6ugtWT_iNqw"
+                  }
+              ],
+    "links":  [
+                  {
+                      "id":  "01-ffxiv-tw-official",
+                      "description":  "最新活動公告、版本資訊與官網首頁",
+                      "order":  1,
+                      "icon":  "🌐",
+                      "category":  "官方網站",
+                      "title":  "FFXIV 繁體中文版官網",
+                      "url":  "https://www.ffxiv.com.tw/web/"
+                  },
+                  {
+                      "id":  "03-ff14-huijiwiki",
+                      "description":  "中文大型任務攻略、道具與副本資料查詢",
+                      "order":  1,
+                      "icon":  "📖",
+                      "category":  "非官方工具網站",
+                      "title":  "FF14 灰機維基百科",
+                      "url":  "https://ff14.huijiwiki.com/"
+                  },
+                  {
+                      "id":  "02-ffxiv-jp-youtube",
+                      "description":  "官方預告片、PLL 直播與原聲音樂影像",
+                      "order":  2,
+                      "icon":  "▶",
+                      "category":  "官方網站",
+                      "title":  "FFXIV 官方 YouTube（日文）",
+                      "url":  "https://www.youtube.com/@ffxiv"
+                  }
+              ],
     "screenshots":  [
                         {
                             "id":  "26-12-05-merry-christmas",
@@ -1082,85 +1424,7 @@
                             "image":  "./src/content/screenshots/26-10-16-flower-in-joy.png",
                             "title":  "flower in joy"
                         }
-                    ],
-    "links":  [
-                  {
-                      "id":  "01-ffxiv-tw-official",
-                      "description":  "最新活動公告、版本資訊與官網首頁",
-                      "order":  1,
-                      "icon":  "🌐",
-                      "category":  "官方網站",
-                      "title":  "FFXIV 繁體中文版官網",
-                      "url":  "https://www.ffxiv.com.tw/web/"
-                  },
-                  {
-                      "id":  "03-ff14-huijiwiki",
-                      "description":  "中文大型任務攻略、道具與副本資料查詢",
-                      "order":  1,
-                      "icon":  "📖",
-                      "category":  "非官方工具網站",
-                      "title":  "FF14 灰機維基百科",
-                      "url":  "https://ff14.huijiwiki.com/"
-                  },
-                  {
-                      "id":  "02-ffxiv-jp-youtube",
-                      "description":  "官方預告片、PLL 直播與原聲音樂影像",
-                      "order":  2,
-                      "icon":  "▶",
-                      "category":  "官方網站",
-                      "title":  "FFXIV 官方 YouTube（日文）",
-                      "url":  "https://www.youtube.com/@ffxiv"
-                  }
-              ],
-    "fanarts":  [
-                    {
-                        "id":  "26-09-22-new-world",
-                        "title":  "前往新天地",
-                        "tags":  [
-                                     "二創",
-                                     "插畫",
-                                     "冒險旅途"
-                                 ],
-                        "content":  "冒險者嚮往新天地是本性！",
-                        "date":  "26/9/22",
-                        "artistUrl":  "https://x.com/April_kokoro",
-                        "image":  "./src/content/fanarts/26-09-22-new-world.PNG",
-                        "artist":  "我"
-                    }
-                ],
-    "author":  {
-                   "sns":  [
-                               {
-                                   "url":  "https://www.threads.com/@_april.kokoro_?xmt=AQG0Wqu0T8PMj22ZVB2Ofn5i5slSXHmXIrMuP_EUpwyIOuY",
-                                   "platform":  "Threads"
-                               },
-                               {
-                                   "url":  "https://www.instagram.com/_april.kokoro_/",
-                                   "platform":  "Instagram"
-                               }
-                           ],
-                   "server":  "巴哈姆特",
-                   "characterName":  "日日春",
-                   "bio":  "這裡是日日春的個人冒險筆記本。\n主要記錄冒險旅途中的瑣碎小事，不管是印象深刻的景色、所愛的人們，還是隨著旅途積累起來的成長點滴。\n\n歡迎來到我的冒險日誌，願水晶的光芒與你常在！",
-                   "titleDescription":  "咕波！咕波咕波咕波！",
-                   "avatar":  "./src/content/author/hiyori-avatar.png"
-               },
-    "posts":  [
-                  {
-                      "id":  "26-09-07-shadowbringers",
-                      "tags":  [
-                                   "心得",
-                                   "5.0",
-                                   "漆黑反叛者",
-                                   "第一世界",
-                                   "冒險回憶"
-                               ],
-                      "content":  "該怎麼形容5.0的冒險才好呢，有種沉重的跨越時空的宿命感，這次的旅途不僅事關第一世界，和原初世界也有關聯，把光戰召喚來第一世界的水晶公也不只是為了第一世界的存亡，更多的似乎是有關他所憧憬的英雄是否還有未來。\r\n不知道把5.0 pv 看了幾次，bgm也反覆地聽，除了喜歡人聲吟唱之後馬上接著的低音吉他，也喜歡水晶都出場的提琴獨奏。另外也喜歡彈幕裡說「小貓大保底終於抽出SSR光戰」，還有標題畫面的吟唱原來是riding home，雖然彈幕在唱「吼～啦哩吼～」，可是這就是古代人心心念念的一句話吧。\r\n以及，這次劇情過場動畫多了很多華麗的演出，個人真的很喜歡打愛梅還有光戰殲滅戰時的那個召喚陣，好帥喔……尤其一進副本還可以看到七個隊友從光裡走出來，好熱血喔救命，大晚上的我心跳超級快（也可能是緊張了）\r\n之前接了一個ff14插圖委託，委託人和朋友一樣很喜歡水晶都，我真的很能理解。第一世界有這麼多美麗的地方，怎麼可以被毀滅掉呢。",
-                      "date":  "26/09/07",
-                      "summary":  "記錄作為暗之戰士的冒險旅程。",
-                      "title":  "5.0版本結束紀念"
-                  }
-              ]
+                    ]
 };
   </script>
   <!-- SITE_DATA_END -->
@@ -1212,6 +1476,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       try {
         initThemeToggle();
+        initMusicPlayer();
         renderAuthorProfile();
         renderContent();
         renderLinks();
@@ -1850,6 +2115,289 @@
           // 離線狀態保留快取顯示
         }
       }));
+    }
+
+    /* ========================================================
+       右上角 YouTube 背景音樂清單播放器
+       支援：首次點擊網頁開啟播放、隨時暫停、自由切歌與下拉歌單
+       ======================================================== */
+    function extractYoutubeVideoId(url) {
+      if (!url) return '';
+      const m = String(url).trim().match(/(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+
+    function initMusicPlayer() {
+      const pill = document.getElementById('musicPill');
+      const playBtn = document.getElementById('musicPlayBtn');
+      const trackBtn = document.getElementById('musicTrackBtn');
+      const noteIcon = document.getElementById('musicNoteIcon');
+      const titleText = document.getElementById('musicTitleText');
+      const popover = document.getElementById('playlistPopover');
+      const itemsContainer = document.getElementById('playlistItems');
+      const prevBtn = document.getElementById('musicPrevBtn');
+      const nextBtn = document.getElementById('musicNextBtn');
+      const statusText = document.getElementById('musicStatusText');
+      const externalLink = document.getElementById('musicExternalLink');
+      if (!pill || !playBtn || !trackBtn || !popover) return;
+
+      const rawTracks = ensureArray(content.music)
+        .map((t) => {
+          const videoId = (t && t.videoId) || extractYoutubeVideoId(t && (t.youtubeUrl || t.url));
+          return videoId ? {
+            id: t.id || videoId,
+            title: (t && t.title) || '背景音樂',
+            youtubeUrl: (t && (t.youtubeUrl || t.url)) || `https://www.youtube.com/watch?v=${videoId}`,
+            videoId,
+            order: Number.isFinite(Number(t && t.order)) ? Number(t.order) : 999
+          } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => (a.order - b.order));
+
+      if (rawTracks.length === 0) {
+        pill.style.display = 'none';
+        return;
+      }
+
+      pill.style.display = 'inline-flex';
+      const isFileProtocol = window.location.protocol === 'file:';
+
+      const musicState = {
+        tracks: rawTracks,
+        currentIdx: 0,
+        isPlaying: false,
+        hasActivated: false,
+        userPaused: false,
+        pendingPlay: false,
+        playerReady: false,
+        player: null,
+        errorCount: 0,
+        customStatus: isFileProtocol ? '本機檔案模式無法內嵌 YT，推上 GitHub Pages 即可播放' : ''
+      };
+
+      function renderMusicUI() {
+        const track = musicState.tracks[musicState.currentIdx];
+        playBtn.textContent = musicState.isPlaying ? '⏸' : '▶';
+        playBtn.title = musicState.isPlaying ? '暫停背景音樂' : '播放背景音樂';
+        noteIcon.className = musicState.isPlaying ? 'music-note-playing' : '';
+
+        if (!musicState.hasActivated && !musicState.isPlaying && !musicState.userPaused) {
+          pill.classList.add('standby');
+          titleText.textContent = '點擊頁面開啟配樂';
+        } else {
+          pill.classList.remove('standby');
+          titleText.textContent = track.title;
+        }
+
+        if (musicState.customStatus) {
+          statusText.textContent = musicState.customStatus;
+        } else if (musicState.isPlaying) {
+          statusText.textContent = '播放中 ♪';
+        } else if (musicState.userPaused) {
+          statusText.textContent = '已暫停';
+        } else {
+          statusText.textContent = '待機中';
+        }
+
+        externalLink.href = track.youtubeUrl;
+
+        itemsContainer.innerHTML = '';
+        musicState.tracks.forEach((t, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `playlist-item ${idx === musicState.currentIdx ? 'active' : ''}`;
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'playlist-item-name';
+          nameSpan.textContent = `${idx === musicState.currentIdx && musicState.isPlaying ? '▶ ' : ''}${t.title}`;
+
+          const badgeSpan = document.createElement('span');
+          badgeSpan.className = 'playlist-item-badge';
+          badgeSpan.textContent = idx === musicState.currentIdx ? '目前' : '';
+
+          btn.appendChild(nameSpan);
+          btn.appendChild(badgeSpan);
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectTrack(idx, true);
+          });
+          itemsContainer.appendChild(btn);
+        });
+      }
+
+      function playCurrent() {
+        musicState.hasActivated = true;
+        musicState.userPaused = false;
+        if (isFileProtocol) {
+          musicState.customStatus = '請推上 GitHub Pages (https) 後播放 YT 音樂';
+          popover.classList.add('open');
+          renderMusicUI();
+          return;
+        }
+        musicState.customStatus = '';
+        if (musicState.player && musicState.playerReady) {
+          musicState.pendingPlay = false;
+          musicState.player.playVideo();
+        } else {
+          musicState.pendingPlay = true;
+          musicState.customStatus = '載入播放器中...';
+          renderMusicUI();
+        }
+      }
+
+      function pauseCurrent() {
+        musicState.hasActivated = true;
+        musicState.userPaused = true;
+        musicState.pendingPlay = false;
+        musicState.isPlaying = false;
+        musicState.customStatus = '';
+        if (musicState.player && musicState.playerReady) {
+          musicState.player.pauseVideo();
+        }
+        renderMusicUI();
+      }
+
+      function selectTrack(idx, shouldPlay) {
+        musicState.currentIdx = (idx + musicState.tracks.length) % musicState.tracks.length;
+        musicState.errorCount = 0;
+        musicState.hasActivated = true;
+        const track = musicState.tracks[musicState.currentIdx];
+
+        if (isFileProtocol) {
+          renderMusicUI();
+          return;
+        }
+
+        if (shouldPlay) {
+          musicState.userPaused = false;
+          musicState.customStatus = '';
+          if (musicState.player && musicState.playerReady) {
+            musicState.pendingPlay = false;
+            musicState.player.loadVideoById(track.videoId);
+          } else {
+            musicState.pendingPlay = true;
+            musicState.customStatus = '載入曲目中...';
+          }
+        } else if (musicState.player && musicState.playerReady) {
+          musicState.player.cueVideoById(track.videoId);
+        }
+        renderMusicUI();
+      }
+
+      playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (musicState.isPlaying || musicState.pendingPlay) {
+          pauseCurrent();
+        } else {
+          playCurrent();
+        }
+      });
+
+      trackBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        popover.classList.toggle('open');
+      });
+
+      popover.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+
+      prevBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectTrack(musicState.currentIdx - 1, true);
+      });
+
+      nextBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectTrack(musicState.currentIdx + 1, true);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#musicPill')) {
+          popover.classList.remove('open');
+        }
+        if (!isFileProtocol && !musicState.hasActivated && !musicState.userPaused) {
+          if (!e.target.closest('#musicPill')) {
+            playCurrent();
+          }
+        }
+      });
+
+      renderMusicUI();
+
+      if (isFileProtocol) return;
+
+      // 動態載入官方 YouTube IFrame API
+      window.onYouTubeIframeAPIReady = function () {
+        if (!window.YT || !window.YT.Player) return;
+        const firstTrack = musicState.tracks[musicState.currentIdx];
+        musicState.player = new window.YT.Player('ytPlayerMount', {
+          width: '200',
+          height: '200',
+          videoId: firstTrack.videoId,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            modestbranding: 1,
+            playsinline: 1,
+            rel: 0,
+            origin: window.location.origin
+          },
+          events: {
+            onReady: function (event) {
+              musicState.playerReady = true;
+              try {
+                const iframe = event.target.getIframe();
+                if (iframe) iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+              } catch (e) {}
+
+              if (musicState.pendingPlay && !musicState.userPaused) {
+                const activeTrack = musicState.tracks[musicState.currentIdx];
+                if (activeTrack.videoId !== firstTrack.videoId) {
+                  event.target.loadVideoById(activeTrack.videoId);
+                } else {
+                  event.target.playVideo();
+                }
+                musicState.pendingPlay = false;
+              }
+            },
+            onStateChange: function (event) {
+              if (!window.YT || !window.YT.PlayerState) return;
+              if (event.data === window.YT.PlayerState.PLAYING) {
+                musicState.isPlaying = true;
+                musicState.userPaused = false;
+                musicState.customStatus = '';
+                musicState.errorCount = 0;
+                renderMusicUI();
+              } else if (event.data === window.YT.PlayerState.PAUSED) {
+                musicState.isPlaying = false;
+                renderMusicUI();
+              } else if (event.data === window.YT.PlayerState.ENDED) {
+                selectTrack(musicState.currentIdx + 1, true);
+              }
+            },
+            onError: function () {
+              musicState.errorCount += 1;
+              if (musicState.errorCount < musicState.tracks.length && !musicState.userPaused) {
+                musicState.customStatus = '跳過無法內嵌曲目...';
+                selectTrack(musicState.currentIdx + 1, true);
+              } else {
+                musicState.isPlaying = false;
+                musicState.pendingPlay = false;
+                musicState.customStatus = '目前曲目受 YouTube 限制無法內嵌播放';
+                renderMusicUI();
+              }
+            }
+          }
+        });
+      };
+
+      const ytScript = document.createElement('script');
+      ytScript.src = 'https://www.youtube.com/iframe_api';
+      ytScript.async = true;
+      document.head.appendChild(ytScript);
     }
   </script>
 </body>

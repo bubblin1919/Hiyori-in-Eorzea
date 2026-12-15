@@ -255,6 +255,46 @@ if (Test-Path $linksDir) {
 }
 $links = @($linksList.ToArray() | Sort-Object { $_.order }, { $_.id })
 
+# 6. 背景音樂播放清單 (支援 .md 與 .txt)
+function Extract-YoutubeId($url) {
+    if (-not $url) { return "" }
+    $u = $url.ToString().Trim()
+    if ($u -match "(?:youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})") {
+        return $matches[1]
+    }
+    return ""
+}
+
+$musicList = New-Object System.Collections.ArrayList
+$musicDir = Join-Path $contentDir "music"
+if (Test-Path $musicDir) {
+    Get-ChildItem -Path $musicDir | Where-Object { $_.Extension -match "^\.(md|txt)$" } | ForEach-Object {
+        $parsed = Parse-Frontmatter $_.FullName
+        $id = [System.IO.Path]::GetFileNameWithoutExtension($_.Name)
+        $orderVal = 999
+        if ($parsed.data["order"]) {
+            $parsedOrder = 0
+            if ([int]::TryParse($parsed.data["order"].ToString(), [ref]$parsedOrder)) {
+                $orderVal = $parsedOrder
+            }
+        }
+        $ytUrl = if ($parsed.data["youtubeUrl"]) { $parsed.data["youtubeUrl"] } elseif ($parsed.data["url"]) { $parsed.data["url"] } else { "" }
+        $videoId = Extract-YoutubeId $ytUrl
+
+        if ($videoId -ne "") {
+            $musicItem = @{
+                id = $id
+                title = if ($parsed.data["title"]) { $parsed.data["title"] } else { $id }
+                youtubeUrl = $ytUrl
+                videoId = $videoId
+                order = $orderVal
+            }
+            [void]$musicList.Add($musicItem)
+        }
+    }
+}
+$music = @($musicList.ToArray() | Sort-Object { $_.order }, { $_.id })
+
 function Get-DateScore($dStr) {
     if (-not $dStr) { return 0 }
     $s = $dStr.ToString().Replace("-", "/")
@@ -283,6 +323,7 @@ $db = @{
     fanarts = @($fanarts)
     posts = @($posts)
     links = @($links)
+    music = @($music)
 }
 
 # 確保單一元素的陣列在 JSON 輸出時仍然保持為陣列格式 [ ... ]
@@ -331,4 +372,5 @@ Write-Host " 截圖總數: $(@($screenshots).Count) 篇"
 Write-Host " 二創總數: $(@($fanarts).Count) 篇"
 Write-Host " 日誌總數: $(@($posts).Count) 篇"
 Write-Host " 連結總數: $(@($links).Count) 筆"
+Write-Host " 音樂曲目: $(@($music).Count) 首"
 Write-Host "==========================================" -ForegroundColor Cyan

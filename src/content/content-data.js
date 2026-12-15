@@ -3,6 +3,114 @@
  * 支援 .md 與 .txt、支援純圖片自動上架、支援大寫 .PNG、支援 YAML 巢狀清單
  */
 window.HIYORI_CONTENT = {
+    "author":  {
+                   "sns":  [
+                               {
+                                   "url":  "https://www.threads.com/@_april.kokoro_?xmt=AQG0Wqu0T8PMj22ZVB2Ofn5i5slSXHmXIrMuP_EUpwyIOuY",
+                                   "platform":  "Threads"
+                               },
+                               {
+                                   "url":  "https://www.instagram.com/_april.kokoro_/",
+                                   "platform":  "Instagram"
+                               }
+                           ],
+                   "server":  "巴哈姆特",
+                   "characterName":  "日日春",
+                   "bio":  "這裡是日日春的個人冒險筆記本。\n主要記錄冒險旅途中的瑣碎小事，不管是印象深刻的景色、所愛的人們，還是隨著旅途積累起來的成長點滴。\n\n歡迎來到我的冒險日誌，願水晶的光芒與你常在！",
+                   "titleDescription":  "咕波！咕波咕波咕波！",
+                   "avatar":  "./src/content/author/hiyori-avatar.png"
+               },
+    "fanarts":  [
+                    {
+                        "id":  "26-09-22-new-world",
+                        "title":  "前往新天地",
+                        "tags":  [
+                                     "二創",
+                                     "插畫",
+                                     "冒險旅途"
+                                 ],
+                        "content":  "冒險者嚮往新天地是本性！",
+                        "date":  "26/9/22",
+                        "artistUrl":  "https://x.com/April_kokoro",
+                        "image":  "./src/content/fanarts/26-09-22-new-world.PNG",
+                        "artist":  "我"
+                    }
+                ],
+    "posts":  [
+                  {
+                      "id":  "26-09-07-shadowbringers",
+                      "tags":  [
+                                   "心得",
+                                   "5.0",
+                                   "漆黑反叛者",
+                                   "第一世界",
+                                   "冒險回憶"
+                               ],
+                      "content":  "該怎麼形容5.0的冒險才好呢，有種沉重的跨越時空的宿命感，這次的旅途不僅事關第一世界，和原初世界也有關聯，把光戰召喚來第一世界的水晶公也不只是為了第一世界的存亡，更多的似乎是有關他所憧憬的英雄是否還有未來。\r\n不知道把5.0 pv 看了幾次，bgm也反覆地聽，除了喜歡人聲吟唱之後馬上接著的低音吉他，也喜歡水晶都出場的提琴獨奏。另外也喜歡彈幕裡說「小貓大保底終於抽出SSR光戰」，還有標題畫面的吟唱原來是riding home，雖然彈幕在唱「吼～啦哩吼～」，可是這就是古代人心心念念的一句話吧。\r\n以及，這次劇情過場動畫多了很多華麗的演出，個人真的很喜歡打愛梅還有光戰殲滅戰時的那個召喚陣，好帥喔……尤其一進副本還可以看到七個隊友從光裡走出來，好熱血喔救命，大晚上的我心跳超級快（也可能是緊張了）\r\n之前接了一個ff14插圖委託，委託人和朋友一樣很喜歡水晶都，我真的很能理解。第一世界有這麼多美麗的地方，怎麼可以被毀滅掉呢。",
+                      "date":  "26/09/07",
+                      "summary":  "記錄作為暗之戰士的冒險旅程。",
+                      "title":  "5.0版本結束紀念"
+                  }
+              ],
+    "music":  [
+                  {
+                      "title":  "Sky Unsundered (Elpis)",
+                      "videoId":  "aL1WGXQduho",
+                      "id":  "01-sky-unsundered",
+                      "order":  1,
+                      "youtubeUrl":  "https://www.youtube.com/watch?v=aL1WGXQduho"
+                  },
+                  {
+                      "title":  "Moogle Theme (Mogmender)",
+                      "videoId":  "mcsUpgCqqBg",
+                      "id":  "02-moogle-theme",
+                      "order":  2,
+                      "youtubeUrl":  "https://www.youtube.com/watch?v=mcsUpgCqqBg"
+                  },
+                  {
+                      "title":  "Endwalker – Footfalls",
+                      "videoId":  "pmP-1zELQZg",
+                      "id":  "03-footfalls",
+                      "order":  3,
+                      "youtubeUrl":  "https://www.youtube.com/watch?v=pmP-1zELQZg"
+                  },
+                  {
+                      "title":  "Shadowbringers",
+                      "videoId":  "6ugtWT_iNqw",
+                      "id":  "04-shadowbringers",
+                      "order":  4,
+                      "youtubeUrl":  "https://www.youtube.com/watch?v=6ugtWT_iNqw"
+                  }
+              ],
+    "links":  [
+                  {
+                      "id":  "01-ffxiv-tw-official",
+                      "description":  "最新活動公告、版本資訊與官網首頁",
+                      "order":  1,
+                      "icon":  "🌐",
+                      "category":  "官方網站",
+                      "title":  "FFXIV 繁體中文版官網",
+                      "url":  "https://www.ffxiv.com.tw/web/"
+                  },
+                  {
+                      "id":  "03-ff14-huijiwiki",
+                      "description":  "中文大型任務攻略、道具與副本資料查詢",
+                      "order":  1,
+                      "icon":  "📖",
+                      "category":  "非官方工具網站",
+                      "title":  "FF14 灰機維基百科",
+                      "url":  "https://ff14.huijiwiki.com/"
+                  },
+                  {
+                      "id":  "02-ffxiv-jp-youtube",
+                      "description":  "官方預告片、PLL 直播與原聲音樂影像",
+                      "order":  2,
+                      "icon":  "▶",
+                      "category":  "官方網站",
+                      "title":  "FFXIV 官方 YouTube（日文）",
+                      "url":  "https://www.youtube.com/@ffxiv"
+                  }
+              ],
     "screenshots":  [
                         {
                             "id":  "26-12-05-merry-christmas",
@@ -50,83 +158,5 @@ window.HIYORI_CONTENT = {
                             "image":  "./src/content/screenshots/26-10-16-flower-in-joy.png",
                             "title":  "flower in joy"
                         }
-                    ],
-    "links":  [
-                  {
-                      "id":  "01-ffxiv-tw-official",
-                      "description":  "最新活動公告、版本資訊與官網首頁",
-                      "order":  1,
-                      "icon":  "🌐",
-                      "category":  "官方網站",
-                      "title":  "FFXIV 繁體中文版官網",
-                      "url":  "https://www.ffxiv.com.tw/web/"
-                  },
-                  {
-                      "id":  "03-ff14-huijiwiki",
-                      "description":  "中文大型任務攻略、道具與副本資料查詢",
-                      "order":  1,
-                      "icon":  "📖",
-                      "category":  "非官方工具網站",
-                      "title":  "FF14 灰機維基百科",
-                      "url":  "https://ff14.huijiwiki.com/"
-                  },
-                  {
-                      "id":  "02-ffxiv-jp-youtube",
-                      "description":  "官方預告片、PLL 直播與原聲音樂影像",
-                      "order":  2,
-                      "icon":  "▶",
-                      "category":  "官方網站",
-                      "title":  "FFXIV 官方 YouTube（日文）",
-                      "url":  "https://www.youtube.com/@ffxiv"
-                  }
-              ],
-    "fanarts":  [
-                    {
-                        "id":  "26-09-22-new-world",
-                        "title":  "前往新天地",
-                        "tags":  [
-                                     "二創",
-                                     "插畫",
-                                     "冒險旅途"
-                                 ],
-                        "content":  "冒險者嚮往新天地是本性！",
-                        "date":  "26/9/22",
-                        "artistUrl":  "https://x.com/April_kokoro",
-                        "image":  "./src/content/fanarts/26-09-22-new-world.PNG",
-                        "artist":  "我"
-                    }
-                ],
-    "author":  {
-                   "sns":  [
-                               {
-                                   "url":  "https://www.threads.com/@_april.kokoro_?xmt=AQG0Wqu0T8PMj22ZVB2Ofn5i5slSXHmXIrMuP_EUpwyIOuY",
-                                   "platform":  "Threads"
-                               },
-                               {
-                                   "url":  "https://www.instagram.com/_april.kokoro_/",
-                                   "platform":  "Instagram"
-                               }
-                           ],
-                   "server":  "巴哈姆特",
-                   "characterName":  "日日春",
-                   "bio":  "這裡是日日春的個人冒險筆記本。\n主要記錄冒險旅途中的瑣碎小事，不管是印象深刻的景色、所愛的人們，還是隨著旅途積累起來的成長點滴。\n\n歡迎來到我的冒險日誌，願水晶的光芒與你常在！",
-                   "titleDescription":  "咕波！咕波咕波咕波！",
-                   "avatar":  "./src/content/author/hiyori-avatar.png"
-               },
-    "posts":  [
-                  {
-                      "id":  "26-09-07-shadowbringers",
-                      "tags":  [
-                                   "心得",
-                                   "5.0",
-                                   "漆黑反叛者",
-                                   "第一世界",
-                                   "冒險回憶"
-                               ],
-                      "content":  "該怎麼形容5.0的冒險才好呢，有種沉重的跨越時空的宿命感，這次的旅途不僅事關第一世界，和原初世界也有關聯，把光戰召喚來第一世界的水晶公也不只是為了第一世界的存亡，更多的似乎是有關他所憧憬的英雄是否還有未來。\r\n不知道把5.0 pv 看了幾次，bgm也反覆地聽，除了喜歡人聲吟唱之後馬上接著的低音吉他，也喜歡水晶都出場的提琴獨奏。另外也喜歡彈幕裡說「小貓大保底終於抽出SSR光戰」，還有標題畫面的吟唱原來是riding home，雖然彈幕在唱「吼～啦哩吼～」，可是這就是古代人心心念念的一句話吧。\r\n以及，這次劇情過場動畫多了很多華麗的演出，個人真的很喜歡打愛梅還有光戰殲滅戰時的那個召喚陣，好帥喔……尤其一進副本還可以看到七個隊友從光裡走出來，好熱血喔救命，大晚上的我心跳超級快（也可能是緊張了）\r\n之前接了一個ff14插圖委託，委託人和朋友一樣很喜歡水晶都，我真的很能理解。第一世界有這麼多美麗的地方，怎麼可以被毀滅掉呢。",
-                      "date":  "26/09/07",
-                      "summary":  "記錄作為暗之戰士的冒險旅程。",
-                      "title":  "5.0版本結束紀念"
-                  }
-              ]
+                    ]
 };
