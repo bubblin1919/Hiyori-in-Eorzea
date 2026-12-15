@@ -1,28 +1,43 @@
 /* ========================================================
    視覺主題變數定義檔 (Theme Design Tokens)
-   未來若需更換視覺風格，僅需修改此檔案內的變數數值即可！
+   支援「羊皮紙日間模式（預設）」與「暗夜星空深色模式（風格 B）」
+   未來若需微調視覺風格，僅需修改此檔案內的變數數值即可！
    ======================================================== */
 
 :root {
-  /* 核心色彩變數 */
+  /* 核心色彩變數（預設：羊皮紙日間模式） */
   --bg-parchment: #f6efe0;         /* 羊皮紙底色 */
   --bg-parchment-card: #fbf7ee;    /* 卡片與區塊底色 */
   --bg-parchment-dark: #ebdcc4;    /* 較深的羊皮紙色（用於強調與邊飾） */
-  
+  --bg-img-placeholder: #e8ded0;   /* 圖片載入底色 */
+  --bg-pattern:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.4) 0%, rgba(220, 205, 180, 0.25) 100%),
+    repeating-linear-gradient(45deg, rgba(92, 64, 51, 0.02) 0px, rgba(92, 64, 51, 0.02) 2px, transparent 2px, transparent 8px);
+
   --text-ink: #2b2118;             /* 復古墨水主字色 */
   --text-muted: #6e5d4f;           /* 溫潤次要字色 */
   --text-subtle: #988474;          /* 弱化小字色（如日期） */
-  
+  --badge-text: #5c4033;           /* 徽章與分類標籤字色 */
+
   --accent-gold: #b3832d;          /* 典雅燙金色 */
   --accent-gold-light: #dfb25d;    /* 明亮金色（懸停光澤） */
+  --accent-gold-contrast: #ffffff; /* 金色底上的反白字色 */
   --border-leather: #5c4033;       /* 皮革邊框色 */
   --border-light: rgba(92, 64, 51, 0.2); /* 柔和內邊框 */
-  
+
+  /* 互動元件與輔助底色 */
+  --pill-bg: rgba(179, 131, 45, 0.08);
+  --tab-hover-bg: rgba(92, 64, 51, 0.06);
+  --tag-hover-bg: #dfcbaf;
+  --artist-badge-bg: rgba(179, 131, 45, 0.12);
+  --title-shadow: 1px 1px 2px rgba(92, 64, 51, 0.15);
+  --modal-backdrop: rgba(20, 15, 10, 0.85);
+
   /* 裝飾與陰影 */
   --shadow-card: 0 4px 16px rgba(43, 33, 24, 0.08), 0 1px 3px rgba(43, 33, 24, 0.05);
   --shadow-card-hover: 0 8px 24px rgba(43, 33, 24, 0.16), 0 2px 6px rgba(179, 131, 45, 0.2);
   --shadow-modal: 0 12px 40px rgba(27, 20, 14, 0.35);
-  
+
   /* 圓角與邊框線條 */
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -52,4 +67,58 @@
   --plaque-icon-bg: rgba(179, 131, 45, 0.14);
   --plaque-shadow: 0 2px 8px rgba(43, 33, 24, 0.07);
   --plaque-hover-shadow: 0 6px 16px rgba(179, 131, 45, 0.22);
+}
+
+/* ========================================================
+   深夜模式（風格 B：暗夜星空冷調風）
+   ======================================================== */
+html[data-theme="dark"] {
+  --bg-parchment: #111623;
+  --bg-parchment-card: #1a2033;
+  --bg-parchment-dark: #242d45;
+  --bg-img-placeholder: #161b2b;
+  --bg-pattern:
+    radial-gradient(ellipse at 50% 0%, rgba(72, 95, 148, 0.18) 0%, rgba(11, 15, 25, 0.45) 100%),
+    radial-gradient(circle at 20% 25%, rgba(235, 200, 120, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(130, 165, 240, 0.05) 0%, transparent 45%);
+
+  --text-ink: #e8edf7;
+  --text-muted: #a6b2c9;
+  --text-subtle: #7a88a3;
+  --badge-text: #d7e0f0;
+
+  --accent-gold: #d9aa4b;
+  --accent-gold-light: #f0cb75;
+  --accent-gold-contrast: #121622;
+  --border-leather: #3a4666;
+  --border-light: rgba(166, 178, 201, 0.18);
+
+  --pill-bg: rgba(217, 170, 75, 0.12);
+  --tab-hover-bg: rgba(166, 178, 201, 0.1);
+  --tag-hover-bg: #2f3a59;
+  --artist-badge-bg: rgba(217, 170, 75, 0.16);
+  --title-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --modal-backdrop: rgba(6, 9, 16, 0.88);
+
+  --shadow-card: 0 6px 20px rgba(4, 7, 15, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 10px 28px rgba(4, 7, 15, 0.6), 0 2px 10px rgba(217, 170, 75, 0.22);
+  --shadow-modal: 0 16px 48px rgba(2, 4, 10, 0.72);
+
+  --seal-gray-bg: linear-gradient(145deg, #2b3349, #1f2638);
+  --seal-gray-border: #475475;
+  --seal-gray-text: #9aa7c2;
+  --seal-disc-gray: radial-gradient(circle at 35% 35%, #37425e, #242c40);
+  --seal-disc-gray-border: rgba(154, 167, 194, 0.45);
+
+  --seal-gold-bg: linear-gradient(145deg, #f0cc74, #c9922c 60%, #9b6a15);
+  --seal-gold-border: #e0b455;
+  --seal-gold-text: #1c1303;
+  --seal-disc-gold: radial-gradient(circle at 32% 32%, #fff1be, #d19c37 70%, #9b6b18);
+  --seal-disc-gold-border: rgba(92, 56, 8, 0.65);
+  --seal-gold-shadow: 0 3px 12px rgba(217, 170, 75, 0.35);
+
+  --plaque-hover-bg: #222a42;
+  --plaque-icon-bg: rgba(217, 170, 75, 0.18);
+  --plaque-shadow: 0 4px 14px rgba(4, 7, 15, 0.4);
+  --plaque-hover-shadow: 0 8px 22px rgba(217, 170, 75, 0.24);
 }
