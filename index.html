@@ -741,6 +741,127 @@
       0% { transform: scale(0.92); opacity: 0.9; }
       100% { transform: scale(1.22); opacity: 0; }
     }
+
+    /* ========================================================
+       底部相關網站連結板塊 (簡約燙金銘牌風格)
+       ======================================================== */
+    .links-section {
+      margin-top: 2.5rem;
+    }
+
+    .links-group-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .links-group-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+    }
+
+    .links-category-col {
+      flex-shrink: 0;
+      padding-top: 0.35rem;
+    }
+
+    .links-category-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--border-leather);
+      background: var(--bg-parchment-dark);
+      border: 1px solid var(--border-light);
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .links-plaques {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      flex: 1;
+    }
+
+    .bookmark-plaque {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0.95rem 0.55rem 0.85rem;
+      background: var(--bg-parchment-card);
+      border: 1px solid var(--border-leather);
+      border-left: 3.5px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      color: var(--text-ink);
+      text-decoration: none;
+      box-shadow: var(--plaque-shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .bookmark-plaque:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+      background: var(--plaque-hover-bg);
+      box-shadow: var(--plaque-hover-shadow);
+    }
+
+    .bookmark-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--plaque-icon-bg);
+      color: var(--accent-gold);
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+
+    .bookmark-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+
+    .bookmark-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-ink);
+    }
+
+    .bookmark-desc {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 0.16rem;
+      font-weight: 400;
+    }
+
+    .bookmark-arrow {
+      font-size: 0.78rem;
+      color: var(--text-subtle);
+      transition: transform 0.2s ease, color 0.2s ease;
+      margin-left: 0.15rem;
+    }
+
+    .bookmark-plaque:hover .bookmark-arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent-gold);
+    }
+
+    @media (max-width: 640px) {
+      .links-group-row {
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+      .links-category-col {
+        padding-top: 0;
+      }
+    }
   </style>
 </head>
 <body>
@@ -802,6 +923,14 @@
       </div>
     </div>
 
+    <!-- 相關網站連結板塊 (始終顯示於底部) -->
+    <section class="links-section" id="linksSection" style="display: none;">
+      <h3 class="section-title">相關網站連結</h3>
+      <div class="links-group-list" id="linksContainer">
+        <!-- 連結銘牌動態注入 -->
+      </div>
+    </section>
+
     <!-- 頁尾宣告與防 AI 標記 -->
     <footer class="site-footer">
       <p>© 2026 Hiyori in Eorzea. All rights reserved.</p>
@@ -859,6 +988,28 @@
     window.HIYORI_CONTENT = {
     "screenshots":  [
                         {
+                            "id":  "26-12-05-merry-christmas",
+                            "tags":  [
+
+                                     ],
+                            "content":  "",
+                            "date":  "26/12/05",
+                            "image":  "./src/content/screenshots/26-12-05-merry-christmas.png",
+                            "title":  "merry christmas"
+                        },
+                        {
+                            "id":  "26-11-23-shocked-hiyori",
+                            "tags":  [
+                                         "FFXIV",
+                                         "古代世界",
+                                         "曉月之終途"
+                                     ],
+                            "content":  "長得很可愛的日日春。連驚訝的臉都很可愛！",
+                            "date":  "26/11/23",
+                            "image":  "./src/content/screenshots/26-11-23-shocked-hiyori.png",
+                            "title":  "震驚日日春"
+                        },
+                        {
                             "id":  "26-11-13-new-clothes",
                             "tags":  [
                                          "FFXIV",
@@ -883,6 +1034,35 @@
                             "title":  "flower in joy"
                         }
                     ],
+    "links":  [
+                  {
+                      "id":  "01-ffxiv-tw-official",
+                      "description":  "最新活動公告、版本資訊與官網首頁",
+                      "order":  1,
+                      "icon":  "🌐",
+                      "category":  "官方網站",
+                      "title":  "FFXIV 繁體中文版官網",
+                      "url":  "https://www.ffxiv.com.tw/web/"
+                  },
+                  {
+                      "id":  "03-ff14-huijiwiki",
+                      "description":  "中文大型任務攻略、道具與副本資料查詢",
+                      "order":  1,
+                      "icon":  "📖",
+                      "category":  "非官方工具網站",
+                      "title":  "FF14 灰機維基百科",
+                      "url":  "https://ff14.huijiwiki.com/"
+                  },
+                  {
+                      "id":  "02-ffxiv-jp-youtube",
+                      "description":  "官方預告片、PLL 直播與原聲音樂影像",
+                      "order":  2,
+                      "icon":  "▶",
+                      "category":  "官方網站",
+                      "title":  "FFXIV 官方 YouTube（日文）",
+                      "url":  "https://www.youtube.com/@ffxiv"
+                  }
+              ],
     "fanarts":  [
                     {
                         "id":  "26-09-22-new-world",
@@ -984,6 +1164,7 @@
       try {
         renderAuthorProfile();
         renderContent();
+        renderLinks();
         setupEvents();
       } catch (err) {
         console.error("載入內容時發生錯誤:", err);
@@ -1276,6 +1457,106 @@
 
     function closePostModal() {
       document.getElementById('postModal').classList.remove('active');
+    }
+
+    /* ========================================================
+       底部相關網站連結渲染 (依分類自動分組)
+       ======================================================== */
+    function isSafeLinkUrl(url) {
+      return /^https?:\/\//i.test(String(url || '').trim());
+    }
+
+    function renderLinks() {
+      const section = document.getElementById('linksSection');
+      const container = document.getElementById('linksContainer');
+      if (!section || !container) return;
+
+      const allLinks = ensureArray(content.links).filter(item => item && isSafeLinkUrl(item.url));
+      if (allLinks.length === 0) {
+        section.style.display = 'none';
+        return;
+      }
+
+      section.style.display = 'block';
+      const sortedLinks = [...allLinks].sort((a, b) => {
+        const orderA = Number.isFinite(Number(a.order)) ? Number(a.order) : 999;
+        const orderB = Number.isFinite(Number(b.order)) ? Number(b.order) : 999;
+        return orderA - orderB;
+      });
+
+      const grouped = new Map();
+      sortedLinks.forEach(link => {
+        const cat = (link.category || '官方網站').trim();
+        if (!grouped.has(cat)) grouped.set(cat, []);
+        grouped.get(cat).push(link);
+      });
+
+      const preferredOrder = ['官方網站', '非官方工具網站'];
+      const categories = Array.from(grouped.keys()).sort((a, b) => {
+        const idxA = preferredOrder.indexOf(a);
+        const idxB = preferredOrder.indexOf(b);
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+        if (idxA !== -1) return -1;
+        if (idxB !== -1) return 1;
+        return 0;
+      });
+
+      container.innerHTML = '';
+      categories.forEach(categoryName => {
+        const row = document.createElement('div');
+        row.className = 'links-group-row';
+
+        const catCol = document.createElement('div');
+        catCol.className = 'links-category-col';
+        const pill = document.createElement('span');
+        pill.className = 'links-category-pill';
+        pill.textContent = `✦ ${categoryName}`;
+        catCol.appendChild(pill);
+
+        const plaquesWrap = document.createElement('div');
+        plaquesWrap.className = 'links-plaques';
+
+        grouped.get(categoryName).forEach(link => {
+          const a = document.createElement('a');
+          a.href = link.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'bookmark-plaque';
+
+          const iconSpan = document.createElement('span');
+          iconSpan.className = 'bookmark-icon';
+          iconSpan.textContent = link.icon || '✦';
+          a.appendChild(iconSpan);
+
+          const textWrap = document.createElement('span');
+          textWrap.className = 'bookmark-text';
+
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'bookmark-title';
+          titleSpan.textContent = link.title || link.url;
+          textWrap.appendChild(titleSpan);
+
+          if (link.description && String(link.description).trim()) {
+            const descSpan = document.createElement('span');
+            descSpan.className = 'bookmark-desc';
+            descSpan.textContent = String(link.description).trim();
+            textWrap.appendChild(descSpan);
+          }
+
+          a.appendChild(textWrap);
+
+          const arrowSpan = document.createElement('span');
+          arrowSpan.className = 'bookmark-arrow';
+          arrowSpan.textContent = '↗';
+          a.appendChild(arrowSpan);
+
+          plaquesWrap.appendChild(a);
+        });
+
+        row.appendChild(catCol);
+        row.appendChild(plaquesWrap);
+        container.appendChild(row);
+      });
     }
 
     /* ========================================================

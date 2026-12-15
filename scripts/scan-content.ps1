@@ -223,6 +223,38 @@ if (Test-Path $postDir) {
 }
 $posts = @($postsList.ToArray())
 
+# 5. 相關網站連結 (支援 .md 與 .txt)
+$linksList = New-Object System.Collections.ArrayList
+$linksDir = Join-Path $contentDir "links"
+if (Test-Path $linksDir) {
+    Get-ChildItem -Path $linksDir | Where-Object { $_.Extension -match "^\.(md|txt)$" } | ForEach-Object {
+        $parsed = Parse-Frontmatter $_.FullName
+        $id = [System.IO.Path]::GetFileNameWithoutExtension($_.Name)
+        $orderVal = 999
+        if ($parsed.data["order"]) {
+            $parsedOrder = 0
+            if ([int]::TryParse($parsed.data["order"].ToString(), [ref]$parsedOrder)) {
+                $orderVal = $parsedOrder
+            }
+        }
+        $descVal = if ($parsed.data["description"]) { $parsed.data["description"] } elseif ($parsed.body) { $parsed.body } else { "" }
+
+        $linkItem = @{
+            id = $id
+            title = if ($parsed.data["title"]) { $parsed.data["title"] } else { $id }
+            url = if ($parsed.data["url"]) { $parsed.data["url"] } else { "" }
+            category = if ($parsed.data["category"]) { $parsed.data["category"] } else { "官方網站" }
+            icon = if ($parsed.data["icon"]) { $parsed.data["icon"] } else { "✦" }
+            description = $descVal
+            order = $orderVal
+        }
+        if ($linkItem.url -ne "") {
+            [void]$linksList.Add($linkItem)
+        }
+    }
+}
+$links = @($linksList.ToArray() | Sort-Object { $_.order }, { $_.id })
+
 function Get-DateScore($dStr) {
     if (-not $dStr) { return 0 }
     $s = $dStr.ToString().Replace("-", "/")
@@ -250,6 +282,7 @@ $db = @{
     screenshots = @($screenshots)
     fanarts = @($fanarts)
     posts = @($posts)
+    links = @($links)
 }
 
 # 確保單一元素的陣列在 JSON 輸出時仍然保持為陣列格式 [ ... ]
@@ -297,4 +330,5 @@ Write-Host " 作者名稱: $($author.characterName)"
 Write-Host " 截圖總數: $(@($screenshots).Count) 篇"
 Write-Host " 二創總數: $(@($fanarts).Count) 篇"
 Write-Host " 日誌總數: $(@($posts).Count) 篇"
+Write-Host " 連結總數: $(@($links).Count) 筆"
 Write-Host "==========================================" -ForegroundColor Cyan

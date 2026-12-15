@@ -5,6 +5,28 @@
 window.HIYORI_CONTENT = {
     "screenshots":  [
                         {
+                            "id":  "26-12-05-merry-christmas",
+                            "tags":  [
+
+                                     ],
+                            "content":  "",
+                            "date":  "26/12/05",
+                            "image":  "./src/content/screenshots/26-12-05-merry-christmas.png",
+                            "title":  "merry christmas"
+                        },
+                        {
+                            "id":  "26-11-23-shocked-hiyori",
+                            "tags":  [
+                                         "FFXIV",
+                                         "古代世界",
+                                         "曉月之終途"
+                                     ],
+                            "content":  "長得很可愛的日日春。連驚訝的臉都很可愛！",
+                            "date":  "26/11/23",
+                            "image":  "./src/content/screenshots/26-11-23-shocked-hiyori.png",
+                            "title":  "震驚日日春"
+                        },
+                        {
                             "id":  "26-11-13-new-clothes",
                             "tags":  [
                                          "FFXIV",
@@ -29,6 +51,35 @@ window.HIYORI_CONTENT = {
                             "title":  "flower in joy"
                         }
                     ],
+    "links":  [
+                  {
+                      "id":  "01-ffxiv-tw-official",
+                      "description":  "最新活動公告、版本資訊與官網首頁",
+                      "order":  1,
+                      "icon":  "🌐",
+                      "category":  "官方網站",
+                      "title":  "FFXIV 繁體中文版官網",
+                      "url":  "https://www.ffxiv.com.tw/web/"
+                  },
+                  {
+                      "id":  "03-ff14-huijiwiki",
+                      "description":  "中文大型任務攻略、道具與副本資料查詢",
+                      "order":  1,
+                      "icon":  "📖",
+                      "category":  "非官方工具網站",
+                      "title":  "FF14 灰機維基百科",
+                      "url":  "https://ff14.huijiwiki.com/"
+                  },
+                  {
+                      "id":  "02-ffxiv-jp-youtube",
+                      "description":  "官方預告片、PLL 直播與原聲音樂影像",
+                      "order":  2,
+                      "icon":  "▶",
+                      "category":  "官方網站",
+                      "title":  "FFXIV 官方 YouTube（日文）",
+                      "url":  "https://www.youtube.com/@ffxiv"
+                  }
+              ],
     "fanarts":  [
                     {
                         "id":  "26-09-22-new-world",
