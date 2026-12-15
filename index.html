@@ -598,6 +598,149 @@
       font-style: italic;
       grid-column: 1 / -1;
     }
+
+    /* ========================================================
+       蠟封印章回應按鈕 (Wax Seal Reactions)
+       ======================================================== */
+    .card-reactions-footer {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .modal-reactions-footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .modal-reactions-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .wax-seal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.42rem;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.62rem 0.28rem 0.34rem;
+      border-radius: 9999px;
+      border: 1.5px solid var(--seal-gray-border);
+      background: var(--seal-gray-bg);
+      color: var(--seal-gray-text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.65),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.12),
+        0 1px 3px rgba(43, 33, 24, 0.1);
+      transition:
+        background 0.28s ease,
+        border-color 0.28s ease,
+        color 0.28s ease,
+        box-shadow 0.28s ease,
+        transform 0.2s ease,
+        filter 0.28s ease,
+        opacity 0.2s ease;
+      filter: grayscale(85%);
+      opacity: 0.88;
+    }
+
+    .wax-seal-btn:hover {
+      opacity: 1;
+      transform: translateY(-1px);
+      filter: grayscale(40%);
+    }
+
+    .wax-seal-btn.compact {
+      padding: 0.2rem 0.48rem 0.2rem 0.24rem;
+      gap: 0.26rem;
+      font-size: 0.74rem;
+    }
+
+    .wax-stamp-disc {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      line-height: 1;
+      background: var(--seal-disc-gray);
+      border: 1.5px dashed var(--seal-disc-gray-border);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+      transition: all 0.28s ease;
+      pointer-events: none;
+    }
+
+    .wax-seal-btn.compact .wax-stamp-disc {
+      width: 19px;
+      height: 19px;
+      font-size: 11px;
+    }
+
+    .wax-seal-btn.active {
+      filter: grayscale(0%);
+      opacity: 1;
+      border-color: var(--seal-gold-border);
+      background: var(--seal-gold-bg);
+      color: var(--seal-gold-text);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 248, 220, 0.85),
+        inset 0 -2px 3px rgba(92, 56, 8, 0.3),
+        var(--seal-gold-shadow);
+    }
+
+    .wax-seal-btn.active .wax-stamp-disc {
+      background: var(--seal-disc-gold);
+      border: 1.5px dashed var(--seal-disc-gold-border);
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.7),
+        0 0 6px rgba(223, 178, 93, 0.6);
+    }
+
+    .wax-seal-count {
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+    }
+
+    @keyframes waxStampPop {
+      0%   { transform: scale(1) rotate(0deg); }
+      35%  { transform: scale(1.24) rotate(-5deg); }
+      65%  { transform: scale(0.95) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .wax-seal-btn.popping {
+      animation: waxStampPop 0.42s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+
+    .wax-seal-btn.popping::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 9999px;
+      border: 2px solid var(--accent-gold-light);
+      animation: sealRipple 0.45s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes sealRipple {
+      0% { transform: scale(0.92); opacity: 0.9; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
   </style>
 </head>
 <body>
@@ -685,6 +828,10 @@
         <div id="lightboxArtistContainer"></div>
         <p id="lightboxDescription" style="margin-top: 0.8rem; line-height: 1.7;"></p>
         <div class="tag-list" id="lightboxTags" style="margin-top: 1rem;"></div>
+        <div class="modal-reactions-footer">
+          <div class="modal-reactions-label">✦ 為這張作品蓋下冒險蠟封印章（每位冒險者各限蓋 1 次）：</div>
+          <div class="wax-seal-bar" id="lightboxReactionBar"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -700,6 +847,10 @@
       <h2 id="postModalTitle" style="font-family: var(--font-serif); font-size: 1.8rem; margin: 0.5rem 0 1rem; color: var(--text-ink);"></h2>
       <div class="tag-list" id="postModalTags" style="margin-bottom: 1.5rem;"></div>
       <div id="postModalBody" style="font-size: 1rem; line-height: 1.8; white-space: pre-line; color: var(--text-ink); border-top: 1px solid var(--border-light); padding-top: 1.2rem;"></div>
+      <div class="modal-reactions-footer">
+        <div class="modal-reactions-label">✦ 為這篇日誌蓋下冒險蠟封印章（每位冒險者各限蓋 1 次）：</div>
+        <div class="wax-seal-bar" id="postModalReactionBar"></div>
+      </div>
     </div>
   </div>
 
@@ -761,7 +912,7 @@
                            ],
                    "server":  "巴哈姆特",
                    "characterName":  "日日春",
-                   "bio":  "這裡是日日春的個人冒險筆記本。\n主要穿梭在艾歐澤亞的各大城邦與原野間，熱愛捕捉拂曉與黃昏的天空光影，記錄與隊友們開荒高難度副本的點點滴滴，並在此珍藏委託畫師們繪製的二創畫作。\n\n歡迎來到我的冒險日誌，願水晶的光芒與你常在！",
+                   "bio":  "這裡是日日春的個人冒險筆記本。\n主要記錄冒險旅途中的瑣碎小事，不管是印象深刻的景色、所愛的人們，還是隨著旅途積累起來的成長點滴。\n\n歡迎來到我的冒險日誌，願水晶的光芒與你常在！",
                    "titleDescription":  "咕波！咕波咕波咕波！",
                    "avatar":  "./src/content/author/hiyori-avatar.png"
                },
@@ -949,6 +1100,9 @@
                 <div class="tag-list">
                   ${(item.tags || []).map(t => `<span class="tag-chip" data-tag="${t}">#${t}</span>`).join('')}
                 </div>
+                <div class="card-reactions-footer">
+                  <div class="wax-seal-bar" data-reaction-target="${item.type}:${escapeAttr(item.id)}" data-compact="true"></div>
+                </div>
               </div>
             </div>
           `).join('');
@@ -974,12 +1128,17 @@
                 <div class="tag-list" style="margin-bottom: 0.8rem;">
                   ${(post.tags || []).map(t => `<span class="tag-chip" data-tag="${t}">#${t}</span>`).join('')}
                 </div>
+                <div class="card-reactions-footer" style="margin-top: 0.5rem; margin-bottom: 0.75rem;">
+                  <div class="wax-seal-bar" data-reaction-target="post:${escapeAttr(post.id)}" data-compact="true"></div>
+                </div>
                 <div class="post-read-more">點擊閱讀全文 →</div>
               </div>
             </div>
           `).join('');
         }
       }
+
+      initRenderedReactionBars();
     }
 
     // 3. 事件綁定
@@ -1015,8 +1174,9 @@
         }
       });
 
-      // 點擊畫廊卡片開啟燈箱
+      // 點擊畫廊卡片開啟燈箱（略過印章、標籤與畫師連結）
       document.getElementById('galleryGrid').addEventListener('click', (e) => {
+        if (e.target.closest('.wax-seal-btn') || e.target.closest('.tag-chip') || e.target.closest('a')) return;
         const itemEl = e.target.closest('.gallery-item');
         if (!itemEl) return;
         const id = itemEl.dataset.id;
@@ -1024,8 +1184,9 @@
         openLightbox(id, type);
       });
 
-      // 點擊貼文卡片開啟全文彈窗
+      // 點擊貼文卡片開啟全文彈窗（略過印章、標籤與連結）
       document.getElementById('postsGrid').addEventListener('click', (e) => {
+        if (e.target.closest('.wax-seal-btn') || e.target.closest('.tag-chip') || e.target.closest('a')) return;
         const cardEl = e.target.closest('.post-card');
         if (!cardEl) return;
         const id = cardEl.dataset.id;
@@ -1079,6 +1240,13 @@
       const tagsContainer = document.getElementById('lightboxTags');
       tagsContainer.innerHTML = (item.tags || []).map(t => `<span class="tag-chip" data-tag="${t}">#${t}</span>`).join('');
 
+      const lightboxBar = document.getElementById('lightboxReactionBar');
+      const targetKey = `${type}:${item.id}`;
+      lightboxBar.dataset.reactionTarget = targetKey;
+      lightboxBar.dataset.compact = 'false';
+      renderSingleReactionBar(lightboxBar, targetKey, false);
+      hydrateTargetCounts(targetKey);
+
       document.getElementById('lightboxModal').classList.add('active');
     }
 
@@ -1096,11 +1264,230 @@
       document.getElementById('postModalBody').textContent = post.content || '';
       document.getElementById('postModalTags').innerHTML = (post.tags || []).map(t => `<span class="tag-chip" data-tag="${t}">#${t}</span>`).join('');
 
+      const postBar = document.getElementById('postModalReactionBar');
+      const targetKey = `post:${post.id}`;
+      postBar.dataset.reactionTarget = targetKey;
+      postBar.dataset.compact = 'false';
+      renderSingleReactionBar(postBar, targetKey, false);
+      hydrateTargetCounts(targetKey);
+
       document.getElementById('postModal').classList.add('active');
     }
 
     function closePostModal() {
       document.getElementById('postModal').classList.remove('active');
+    }
+
+    /* ========================================================
+       蠟封印章跨訪客回應系統 (Wax Seal Reactions + Counter API)
+       ======================================================== */
+    const REACTIONS = [
+      { key: 'like',    emoji: '♥',  label: '喜歡' },
+      { key: 'cool',    emoji: '✨', label: '帥氣' },
+      { key: 'clap',    emoji: '👏', label: '讚嘆' },
+      { key: 'moved',   emoji: '😭', label: '感動' },
+      { key: 'healing', emoji: '🌸', label: '療癒' }
+    ];
+
+    const COUNTER_API_BASE = 'https://countapi.mileshilliard.com/api/v1';
+    const STORAGE_VOTED_KEY = 'hiyori_wax_voted_v1';
+    const STORAGE_COUNTS_KEY = 'hiyori_wax_counts_v1';
+
+    const reactionState = {
+      voted: loadJsonStorage(STORAGE_VOTED_KEY),
+      counts: loadJsonStorage(STORAGE_COUNTS_KEY),
+      inFlight: new Set(),
+      hydratedTargets: new Set()
+    };
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function loadJsonStorage(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveJsonStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    function toCounterApiKey(targetKey, reactionKey) {
+      const safe = String(targetKey).replace(/[^a-zA-Z0-9_-]/g, (ch) => `_u${ch.codePointAt(0).toString(16)}_`);
+      return `hiyori_eorzea_v1_${safe}_${reactionKey}`;
+    }
+
+    function getLocalCount(targetKey, reactionKey) {
+      return (reactionState.counts[targetKey] && Number(reactionState.counts[targetKey][reactionKey])) || 0;
+    }
+
+    function setLocalCount(targetKey, reactionKey, count) {
+      if (!reactionState.counts[targetKey]) reactionState.counts[targetKey] = {};
+      reactionState.counts[targetKey][reactionKey] = Math.max(0, Number(count) || 0);
+      saveJsonStorage(STORAGE_COUNTS_KEY, reactionState.counts);
+    }
+
+    function isLocallyVoted(targetKey, reactionKey) {
+      return !!(reactionState.voted[targetKey] && reactionState.voted[targetKey][reactionKey]);
+    }
+
+    function setLocallyVoted(targetKey, reactionKey, voted) {
+      if (!reactionState.voted[targetKey]) reactionState.voted[targetKey] = {};
+      reactionState.voted[targetKey][reactionKey] = !!voted;
+      saveJsonStorage(STORAGE_VOTED_KEY, reactionState.voted);
+    }
+
+    function initRenderedReactionBars() {
+      const targets = new Set();
+      document.querySelectorAll('.wax-seal-bar[data-reaction-target]').forEach((bar) => {
+        const targetKey = bar.dataset.reactionTarget;
+        const compact = bar.dataset.compact !== 'false';
+        renderSingleReactionBar(bar, targetKey, compact);
+        targets.add(targetKey);
+      });
+      targets.forEach((targetKey) => hydrateTargetCounts(targetKey));
+    }
+
+    function renderSingleReactionBar(bar, targetKey, compact) {
+      bar.innerHTML = '';
+      REACTIONS.forEach((reaction) => {
+        const active = isLocallyVoted(targetKey, reaction.key);
+        const count = getLocalCount(targetKey, reaction.key);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `wax-seal-btn${compact ? ' compact' : ''}${active ? ' active' : ''}`;
+        btn.dataset.targetKey = targetKey;
+        btn.dataset.reactionKey = reaction.key;
+        btn.title = active
+          ? `已蓋章「${reaction.label}」（點擊可收回）`
+          : `蓋下「${reaction.label}」印章`;
+
+        btn.innerHTML = `
+          <span class="wax-stamp-disc">${reaction.emoji}</span>
+          ${compact ? '' : `<span>${reaction.label}</span>`}
+          <span class="wax-seal-count">${count}</span>
+        `;
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          handleSealClick(targetKey, reaction, btn);
+        });
+
+        bar.appendChild(btn);
+      });
+    }
+
+    function syncMatchingSealButtons(targetKey, reaction, animateBtn) {
+      const active = isLocallyVoted(targetKey, reaction.key);
+      const count = getLocalCount(targetKey, reaction.key);
+
+      document.querySelectorAll('.wax-seal-btn').forEach((btn) => {
+        if (btn.dataset.targetKey !== targetKey || btn.dataset.reactionKey !== reaction.key) return;
+        btn.classList.toggle('active', active);
+        btn.title = active
+          ? `已蓋章「${reaction.label}」（點擊可收回）`
+          : `蓋下「${reaction.label}」印章`;
+        const countEl = btn.querySelector('.wax-seal-count');
+        if (countEl) countEl.textContent = String(count);
+      });
+
+      if (animateBtn) {
+        animateBtn.classList.remove('popping');
+        void animateBtn.offsetWidth;
+        animateBtn.classList.add('popping');
+        animateBtn.addEventListener('animationend', () => {
+          animateBtn.classList.remove('popping');
+        }, { once: true });
+      }
+    }
+
+    async function handleSealClick(targetKey, reaction, clickedBtn) {
+      const lockId = `${targetKey}::${reaction.key}`;
+      if (reactionState.inFlight.has(lockId)) return;
+
+      const wasVoted = isLocallyVoted(targetKey, reaction.key);
+      const optimisticNext = wasVoted
+        ? Math.max(0, getLocalCount(targetKey, reaction.key) - 1)
+        : getLocalCount(targetKey, reaction.key) + 1;
+
+      setLocallyVoted(targetKey, reaction.key, !wasVoted);
+      setLocalCount(targetKey, reaction.key, optimisticNext);
+      syncMatchingSealButtons(targetKey, reaction, !wasVoted ? clickedBtn : null);
+
+      reactionState.inFlight.add(lockId);
+      const apiKey = toCounterApiKey(targetKey, reaction.key);
+
+      try {
+        if (!wasVoted) {
+          const res = await fetch(`${COUNTER_API_BASE}/hit/${encodeURIComponent(apiKey)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (typeof data.value === 'number' || !isNaN(Number(data.value))) {
+              setLocalCount(targetKey, reaction.key, Math.max(0, Number(data.value)));
+              syncMatchingSealButtons(targetKey, reaction, null);
+            }
+          }
+        } else {
+          let latestRemote = optimisticNext + 1;
+          const getRes = await fetch(`${COUNTER_API_BASE}/get/${encodeURIComponent(apiKey)}`);
+          if (getRes.ok) {
+            const getData = await getRes.json();
+            if (!isNaN(Number(getData.value))) {
+              latestRemote = Number(getData.value);
+            }
+          }
+          const nextRemote = Math.max(0, latestRemote - 1);
+          const setRes = await fetch(`${COUNTER_API_BASE}/set/${encodeURIComponent(apiKey)}?value=${nextRemote}`);
+          if (setRes.ok) {
+            const setData = await setRes.json();
+            if (!isNaN(Number(setData.value))) {
+              setLocalCount(targetKey, reaction.key, Math.max(0, Number(setData.value)));
+              syncMatchingSealButtons(targetKey, reaction, null);
+            }
+          }
+        }
+      } catch (err) {
+        // 本機離線或網路無法連線時，維持本機快取數值不中斷體驗
+      } finally {
+        reactionState.inFlight.delete(lockId);
+      }
+    }
+
+    async function hydrateTargetCounts(targetKey) {
+      if (reactionState.hydratedTargets.has(targetKey)) return;
+      reactionState.hydratedTargets.add(targetKey);
+
+      await Promise.all(REACTIONS.map(async (reaction) => {
+        const lockId = `${targetKey}::${reaction.key}`;
+        if (reactionState.inFlight.has(lockId)) return;
+        const apiKey = toCounterApiKey(targetKey, reaction.key);
+        try {
+          const res = await fetch(`${COUNTER_API_BASE}/get/${encodeURIComponent(apiKey)}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (!isNaN(Number(data.value)) && !reactionState.inFlight.has(lockId)) {
+              setLocalCount(targetKey, reaction.key, Math.max(0, Number(data.value)));
+              syncMatchingSealButtons(targetKey, reaction, null);
+            }
+          } else if (res.status === 404 && !reactionState.inFlight.has(lockId)) {
+            setLocalCount(targetKey, reaction.key, 0);
+            if (isLocallyVoted(targetKey, reaction.key)) {
+              setLocallyVoted(targetKey, reaction.key, false);
+            }
+            syncMatchingSealButtons(targetKey, reaction, null);
+          }
+        } catch (err) {
+          // 離線狀態保留快取顯示
+        }
+      }));
     }
   </script>
 </body>

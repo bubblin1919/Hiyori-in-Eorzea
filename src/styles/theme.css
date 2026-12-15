@@ -32,4 +32,18 @@
   /* 字型設定 */
   --font-serif: "Cinzel", "Noto Serif TC", "Songti TC", "Source Han Serif TC", "Georgia", serif;
   --font-body: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", "Georgia", serif;
+
+  /* 蠟封印章回應按鈕色系 (Wax Seal Reactions) */
+  --seal-gray-bg: linear-gradient(145deg, #e7e1d7, #ccc4b8);
+  --seal-gray-border: #a3998e;
+  --seal-gray-text: #6d655c;
+  --seal-disc-gray: radial-gradient(circle at 35% 35%, #ece6dc, #b7afa5);
+  --seal-disc-gray-border: rgba(90, 82, 74, 0.55);
+
+  --seal-gold-bg: linear-gradient(145deg, #f4d78e, #c69132 60%, #a1701c);
+  --seal-gold-border: #8f6216;
+  --seal-gold-text: #2b1a06;
+  --seal-disc-gold: radial-gradient(circle at 32% 32%, #fff1be, #d19c37 70%, #9b6b18);
+  --seal-disc-gold-border: rgba(92, 56, 8, 0.65);
+  --seal-gold-shadow: 0 3px 10px rgba(179, 131, 45, 0.42);
 }
