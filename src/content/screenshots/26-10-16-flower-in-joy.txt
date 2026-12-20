@@ -1,0 +1,6 @@
+   ---
+   title: "flower in joy"
+   date: "26/10/16"
+   tags: ["FFXIV", "6.0","劇情", "薩雷安"]
+   ---
+   
