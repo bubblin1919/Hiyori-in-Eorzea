@@ -1,0 +1,6 @@
+   ---
+   title: "merry christmas"
+   date: "26/12/5"
+   tags: ["FFXIV", "格里達尼亞", "星芒節", "幻化"]
+   ---
+   
